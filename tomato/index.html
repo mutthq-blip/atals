@@ -704,7 +704,7 @@ const field=mkScene(9);field.fog=new THREE.Fog(0xe3ecef,110,300);
   g.setAttribute('color',new THREE.Float32BufferAttribute(cs,3));const sky=new THREE.Mesh(g,new THREE.MeshBasicMaterial({vertexColors:true,side:THREE.BackSide,fog:false,depthWrite:false,toneMapped:false}));sky.renderOrder=-1;field.add(sky);}
 const SOIL=soilMaps();
 const groundM=new THREE.MeshStandardMaterial({map:SOIL.map,bumpMap:SOIL.bump,bumpScale:.8,roughness:1,color:col('#f0d9b4'),envMapIntensity:.45});
-const fGround=new THREE.Mesh(new THREE.CircleGeometry(185,96),groundM);fGround.rotation.x=-Math.PI/2;fGround.receiveShadow=true;field.add(fGround);
+const fGround=new THREE.Mesh(new THREE.CircleGeometry(185,96),groundM);fGround.rotation.x=-Math.PI/2;fGround.position.y=-.07;fGround.receiveShadow=true;field.add(fGround);
 /* house dimensions */
 const GH={L:16,W:7,wall:1.6,ridge:3.4,bay:2};const GX0=-GH.L/2,GX1=GH.L/2;
 const ghProfile=(n=28)=>{const pts=[];const hw=GH.W/2;pts.push(new V3(0,0,-hw));pts.push(new V3(0,GH.wall,-hw));
@@ -953,7 +953,7 @@ return{WIND,M,SAND,CROWN_VARS,FARM_LEAF,FARM_DEPTH,karabGeo,bermGeo,soilMaps,roa
 {const F=new THREE.Group();field.add(F);const rnd=mulberry(77),FARM=58,ROAD_Z=46;
   fGround.material=new THREE.MeshStandardMaterial({map:PK.SAND.map,bumpMap:PK.SAND.bump,bumpScale:.6,roughness:1,envMapIntensity:.5});
   const SO=PK.soilMaps();
-  {const g=new THREE.Mesh(new THREE.PlaneGeometry(2*FARM,2*FARM),std('#ffffff',{map:SO.map,bumpMap:SO.bump,bumpScale:.9,roughness:1,envMapIntensity:.45}));g.rotation.x=-Math.PI/2;g.position.y=.0015;g.receiveShadow=true;F.add(g);}
+  {const g=new THREE.Mesh(new THREE.PlaneGeometry(2*FARM,2*FARM),std('#ffffff',{map:SO.map,bumpMap:SO.bump,bumpScale:.9,roughness:1,envMapIntensity:.45}));g.rotation.x=-Math.PI/2;g.position.y=-.025;g.receiveShadow=true;F.add(g);}
   /* paved farm road with shoulders */
   {const sh=new THREE.Mesh(new THREE.PlaneGeometry(200,7.4),std('#9c8664',{roughness:1,polygonOffset:true,polygonOffsetFactor:-2}));sh.rotation.x=-Math.PI/2;sh.position.set(0,.008,ROAD_Z);sh.receiveShadow=true;F.add(sh);
    const rd=new THREE.Mesh(new THREE.PlaneGeometry(200,6.2),std('#ffffff',{map:PK.roadMaps(),roughness:.85,polygonOffset:true,polygonOffsetFactor:-3}));rd.map&&0;rd.material.map.repeat.set(26,1);rd.rotation.x=-Math.PI/2;rd.position.set(0,.01,ROAD_Z);rd.receiveShadow=true;F.add(rd);}
