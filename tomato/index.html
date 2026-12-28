@@ -342,7 +342,84 @@ html.expo .tab{font-size:16px;min-height:52px;padding:0 18px}html.expo .tab svg{
 @media (max-width:899px){.tabs{top:max(46svh,300px)}.acc{scroll-margin-top:calc(max(46svh,300px) + 72px)}}
 @media (max-width:640px){#expoBtn{display:none}}
 </style>
-<style>html,body{margin:0;padding:0;background:#fff}</style>
+<style>html,body{margin:0;padding:0;background:#fff}
+/* ===== report box: tick the symptoms you saw; any tick turns it into a clear "report now" ===== */
+.rep{margin-top:24px;border:1.5px solid var(--line);border-radius:16px;padding:16px;background:#fff;display:grid;gap:10px;transition:border-color .25s,background-color .25s}
+.rep h2{margin:0;font-size:19px;display:flex;align-items:center;gap:8px}
+.rep h2 svg{width:22px;height:22px;color:var(--accent);flex:none}
+.rep>p{margin:0;color:var(--muted);font-size:14px}
+.rep-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.rep-chk{display:flex;align-items:center;gap:8px;text-align:start;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;font:500 13.5px/1.45 var(--f-body);color:var(--ink);cursor:pointer}
+.rep-chk i{flex:none;width:18px;height:18px;border-radius:5px;border:2px solid #b8c0c8;display:grid;place-items:center}
+.rep-chk[aria-pressed="true"]{border-color:var(--bad);background:#fef3f2}
+.rep-chk[aria-pressed="true"] i{background:var(--bad);border-color:var(--bad)}
+.rep-chk[aria-pressed="true"] i::after{content:"";width:8px;height:4px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.rep-msg{margin:0;font-size:14.5px;line-height:1.7}
+.rep-msg b{display:block;font-size:16px}
+.rep-go{justify-self:start;display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:11px 20px;font:600 15px var(--f-body);text-decoration:none;border:1.5px solid var(--accent);color:var(--accent);background:#fff}
+.rep-go svg{width:18px;height:18px}
+.rep-acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.rep-call{display:inline-flex;align-items:center;gap:7px;border-radius:999px;padding:10px 16px;font:600 14.5px var(--f-body);text-decoration:none;color:var(--ink);border:1px solid var(--line);background:#fff}.rep-call svg{width:17px;height:17px;color:var(--accent)}
+.rep-how{margin:0;font-size:12.5px;color:var(--muted);line-height:1.6}
+.rep.alert{border-color:var(--bad);background:#fffbfa}
+.rep.alert h2 svg,.rep.alert .rep-msg b{color:var(--bad)}
+.rep.alert .rep-go{background:var(--bad);border-color:var(--bad);color:#fff;box-shadow:0 8px 20px rgba(217,45,32,.25);animation:repPulse 2s ease-in-out infinite}
+@keyframes repPulse{50%{box-shadow:0 8px 26px rgba(217,45,32,.45)}}
+@media (max-width:420px){.rep-list{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.rep.alert .rep-go{animation:none}}
+/* ===== pre/post assessment: palm intro, pre-test before the atlas, post-test + comparison at the end ===== */
+.as{position:fixed;inset:0;z-index:80;display:grid;place-items:center;overflow-y:auto;padding:max(20px,env(safe-area-inset-top,0px)) 16px max(20px,env(safe-area-inset-bottom,0px));
+  background:radial-gradient(120% 90% at 50% 0%,#f3faf6 0%,#e4f2ea 55%,#d5eadf 100%);font-family:var(--f-body);color:var(--ink)}
+.as-card{width:min(520px,100%);display:grid;gap:14px;justify-items:stretch;animation:asIn .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes asIn{from{opacity:0;transform:translateY(14px)}}
+.as-brand{display:flex;align-items:center;gap:10px;justify-self:center}.as-brand img{width:34px;height:34px}.as-brand b{color:var(--accent);font-size:15px}
+.as h2{margin:0;font-size:clamp(24px,5vw,32px);font-weight:700;line-height:1.3;text-align:center;text-wrap:balance}
+.as .as-sub{margin:0;text-align:center;color:var(--muted);font-size:15.5px;line-height:1.7;text-wrap:pretty}
+.as-btn{border:0;background:var(--accent);color:#fff;border-radius:999px;padding:13px 26px;font:600 16.5px var(--f-body);cursor:pointer;justify-self:center;min-width:200px;box-shadow:0 8px 22px rgba(27,131,84,.28)}
+.as-btn:hover{background:#166b45}.as-btn[disabled]{opacity:.45;cursor:default;box-shadow:none}
+.as-link{border:0;background:none;color:var(--muted);font:500 14px var(--f-body);cursor:pointer;justify-self:center;text-decoration:underline;text-underline-offset:3px;padding:6px}
+.as-lang{justify-self:center;display:flex;gap:2px;border:1px solid var(--line);border-radius:999px;padding:3px;background:#fff}
+.as-lang button{border:0;background:none;border-radius:999px;padding:3px 12px;font:500 12.5px var(--f-body);cursor:pointer;color:var(--ink)}
+.as-lang button[aria-pressed="true"]{background:var(--accent);color:#fff}
+/* question */
+.as-step{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+.as-step b{color:var(--accent);font-weight:600}
+.as-prog{display:flex;gap:6px}.as-prog i{flex:1;height:6px;border-radius:3px;background:rgba(17,25,39,.1)}.as-prog i.done{background:var(--accent)}
+.as-q{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:10px;box-shadow:0 10px 30px rgba(15,60,40,.08)}
+.as-q h3{margin:0 0 4px;font-size:19px;font-weight:600;line-height:1.6}
+.as-opt{width:100%;text-align:start;border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:12px;padding:12px 14px;font:500 15.5px/1.6 var(--f-body);cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.as-opt:hover{border-color:var(--accent)}
+.as-opt i{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);margin-top:2px;display:grid;place-items:center}
+.as-opt[aria-pressed="true"]{border-color:var(--accent);background:var(--tint)}.as-opt[aria-pressed="true"] i{border-color:var(--accent);background:var(--accent);box-shadow:inset 0 0 0 3px #fff}
+.as-opt.idk{color:var(--muted);font-size:14.5px}
+.as-nav{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.as-nav .as-btn{min-width:150px;justify-self:auto}
+/* results */
+.as-res{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 14px;box-shadow:0 10px 30px rgba(15,60,40,.08)}
+.as-sc{display:grid;justify-items:center;gap:2px}
+.as-sc span{font-size:13px;color:var(--muted)}
+.as-sc b{font-size:44px;font-weight:700;line-height:1.15;font-variant-numeric:tabular-nums}
+.as-sc.post b{color:var(--accent)}
+.as-sc small{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.as-arrow{width:28px;height:28px;color:var(--accent)}
+.app[dir="rtl"]~.as .as-arrow,.as[dir="rtl"] .as-arrow{transform:scaleX(-1)}
+.as-delta{justify-self:center;background:var(--accent);color:#fff;border-radius:999px;padding:6px 16px;font-weight:600;font-size:15px}
+.as-delta.flat{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.as-rev{display:grid;gap:8px;max-height:40svh;overflow:auto;padding:2px}
+.as-ri{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:3px;font-size:14px;line-height:1.65}
+.as-ri b{font-weight:600}.as-ri .ok{color:var(--accent)}.as-ri .no{color:var(--bad)}
+.as-ri .mk{display:flex;gap:6px;font-size:12.5px;color:var(--muted)}
+.as-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.as-row .as-btn{min-width:0}
+.as-ghost{border:1.5px solid var(--accent);background:#fff;color:var(--accent);border-radius:999px;padding:11px 22px;font:600 15.5px var(--f-body);cursor:pointer}
+/* finish entry points inside the atlas */
+.tab.finish{border-color:var(--accent);color:var(--accent);background:var(--tint)}
+.tab.finish svg{color:var(--accent)}
+.chap-nav .fin{background:var(--accent);border-color:var(--accent);color:#fff;margin-inline-start:auto}
+html.expo .as-q h3{font-size:22px}html.expo .as-opt{font-size:18px;padding:15px 16px}
+@media (prefers-reduced-motion:reduce){.as-card{animation:none!important}}
+.as-ill .lf{fill:#3f8a3a}.as-ill .vn{stroke:#a8d08a;stroke-width:1;fill:none}.as-ill{width:min(300px,80%);justify-self:center;height:auto}
+</style>
 </head>
 <body>
 <div id="boot" dir="rtl" role="status" aria-live="polite" style="position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:linear-gradient(180deg,#f3f7f4,#e6efe9);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;color:#0f3d2a;transition:opacity .45s ease">
@@ -970,7 +1047,6 @@ const VIEWS={
   quiz:()=>({yaw:-.6,pitch:.42,dist:4.2,target:W(MOTH,new V3(0,.25,0))})};
 const toV=v=>Object.assign({},v);
 const oField=new Orbit({yaw:.25,pitch:.15,dist:3,tgt:[0,1,0]},{pitch:[-.05,1.1],dist:[.6,8],spin:.08});
-if(/devcam/.test(location.hash))window.__o=oField;/*DEVCAM*/
 const oSpec=new Orbit({yaw:-.6,pitch:.42,dist:4.2,tgt:[0,.3,0]},{pitch:[.05,1.45],dist:[1.2,22],spin:.1});
 let scene=spec,orbit=oSpec;
 const ptrs=new Map();let pinch0=0,dist0=0;
@@ -1258,9 +1334,124 @@ function frame(now){if(!frame.booted){frame.booted=1;const bt=document.getElemen
   const ar=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);const lb=en?'Section '+(i+1)+' of '+N:'القسم '+ar(i+1)+' من '+ar(N);
   const segs=TABS.map(([id],k)=>`<i class="${k===i?'c':state.seen&&state.seen.has(id)?'s':''}"></i>`).join('');
   nav.insertAdjacentHTML('beforebegin',`<div class="chap-prog" aria-label="${lb}"><span class="cp-lb">${lb}</span><div class="bar9" aria-hidden="true">${segs}</div></div>`);};}
+const EN=()=>state.lang==='en';const L2=x=>Array.isArray(x)?x[state.lang==='en'?1:0]:x;
+/* ---- report box at the end of every section: symptoms come from the "Symptoms" points, so they follow the language ---- */
+const REPORT_URL='https://weqaa.gov.sa/helpdesk/lmrkz-lryysy-khdmt-lmstfydyn-1',REPORT_TEL='8002470000';
+state.rep=new Set();
+const REP_TX={
+ ar:{h:'هل ظهرت هذه الأعراض في نباتاتك؟',p:'اختر كل علامة لاحظتها في الطماطم:',m0:'<b>انتبه لهذه العلامات</b>إذا لاحظت أي علامة منها بلّغ وقاء فوراً. الاكتشاف المبكر يحمي محصولك والبيوت المجاورة.',
+   m1:n=>`<b>قد تكون نباتاتك مصابة بحافرة الطماطم</b>لاحظت ${n===1?'علامة واحدة':n===2?'علامتين':n+' علامات'}. لا تنقل الشتلات أو بقايا النباتات المصابة خارج البيت، وبلّغ وقاء ليصلك فريق مختص يتأكد ويوجّهك للمكافحة المناسبة.`,b0:'بلّغ وقاء عبر خدمة المستفيدين',b1:'بلّغ عن الإصابة الآن',call:'اتصل بوقاء',how:'يفتح الزر مركز خدمة المستفيدين في موقع وقاء (يتطلب تسجيل الدخول). اكتب موقع المزرعة والعلامات التي لاحظتها وأرفق صوراً.'},
+ en:{h:'Seeing these symptoms on your plants?',p:'Tick every sign you have noticed on your tomatoes:',m0:'<b>Watch for these signs</b>If you notice any of them, report to Weqaa right away. Early detection protects your crop and the houses around it.',
+   m1:n=>`<b>Your plants may be infested with tomato leafminer</b>You noticed ${n} sign${n>1?'s':''}. Do not move seedlings or infested plant waste out of the house; report to Weqaa so a specialist team can confirm and advise on control.`,b0:'Report to Weqaa beneficiary services',b1:'Report the infestation now',call:'Call Weqaa',how:'This opens the Weqaa beneficiary service centre (sign-in required). Give the farm location and the signs you noticed, and attach photos.'}};
+const REP_IC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.3 3.9 2.4 18a2 2 0 0 0 1.7 3h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></svg>';
+function repTx(){return REP_TX[state.lang]||REP_TX.ar;}
+function repHTML(){const T=repTx(),n=state.rep.size,sg=HS.signs.slice(0,7).map(h=>({t:L2(h.t)}));
+  return `<section class="rep${n?' alert':''}" aria-live="polite"><h2>${REP_IC}${T.h}</h2><p>${T.p}</p>
+  <div class="rep-list">${sg.map((h,i)=>`<button type="button" class="rep-chk" data-rep="${i}" aria-pressed="${state.rep.has(i)}"><i></i><span>${h.t}</span></button>`).join('')}</div>
+  <p class="rep-msg">${n?T.m1(n):T.m0}</p>
+  <div class="rep-acts"><a class="rep-go" href="${REPORT_URL}" target="_blank" rel="noopener" data-rep-go>${n?T.b1:T.b0}<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  <a class="rep-call" href="tel:${REPORT_TEL}" data-rep-go><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>${T.call} <bdi dir="ltr">${REPORT_TEL}</bdi></a></div>
+  <p class="rep-how">${T.how}</p></section>`;}
+{const _rp=renderPanel;renderPanel=function(){_rp();if(['moth','life','quiz'].includes(state.tab))return;/* report box only from the signs section onward */const nav=content.querySelector('.chap-nav');if(nav)nav.insertAdjacentHTML('beforebegin',repHTML());else content.insertAdjacentHTML('beforeend',repHTML());};}
+content.addEventListener('click',e=>{const b=e.target.closest('[data-rep]');if(b){const i=+b.dataset.rep;state.rep.has(i)?state.rep.delete(i):state.rep.add(i);const old=content.querySelector('.rep');if(old){old.outerHTML=repHTML();}return;}
+  const g=e.target.closest('[data-rep-go]');if(g){const d={session:AS.rec?AS.rec.sid:null,kind:g.classList.contains('rep-call')?'call':'online',signs:[...state.rep],lang:state.lang,tab:state.tab,at:new Date().toISOString()};try{window.dispatchEvent(new CustomEvent('atlas-report',{detail:d}));}catch(_){}try{if(window.parent!==window)window.parent.postMessage(Object.assign({type:'weqaa-atlas-report'},d),'*');}catch(_){}}});
+/* ---- pre/post assessment: palm motion intro -> pre-test -> atlas -> "finish" -> post-test -> before/after comparison ----
+   Results stay on this device (localStorage) and are announced to a host page so Weqaa's site can record them:
+   window event 'atlas-assessment' and parent.postMessage({type:'weqaa-atlas-assessment',...}). */
+const AS_KEY='weqaa-tuta-assess-v1',AS_ITEMS=[0,1,2,3,4];
+const AS={phase:null,i:0,picks:[],t0:0,el:null,rec:null};
+function asLoad(){try{return JSON.parse(localStorage.getItem(AS_KEY)||'null');}catch(e){return null;}}
+function asSave(){try{localStorage.setItem(AS_KEY,JSON.stringify(AS.rec));}catch(e){}}
+function asNew(){AS.rec={sid:Date.now().toString(36)+Math.random().toString(36).slice(2,8),pre:null,post:null};asSave();}
+AS.rec=asLoad();if(!AS.rec||AS.rec.post)asNew();
+function asEmit(phase,r){const detail={phase,session:AS.rec.sid,lang:state.lang,score:r?r.score:null,total:AS_ITEMS.length,answers:r?r.answers:null,seconds:r?r.sec:null,
+  pre:AS.rec.pre?AS.rec.pre.score:null,post:AS.rec.post?AS.rec.post.score:null,at:new Date().toISOString()};
+  try{window.dispatchEvent(new CustomEvent('atlas-assessment',{detail}));}catch(e){}
+  try{if(window.parent&&window.parent!==window)window.parent.postMessage(Object.assign({type:'weqaa-atlas-assessment'},detail),'*');}catch(e){}}
+const asEsc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* intro scene: a tomato plant on its bed with a small moth flying in */
+function asIllSVG(){const rnd=mulberry(707),R=n=>+n.toFixed(1);let lv='';
+  const leaf=(x,y,a,s)=>`<g transform="translate(${R(x)} ${R(y)}) rotate(${R(a)}) scale(${R(s)})"><path class="lf" d="M0 0c8-9 22-10 34-3c-4 2-6 6-4 10c-8 1-12-1-15-4c-1 5-6 7-11 6c2-3 2-6 0-9z"/><path class="vn" d="M0 0q17-2 32-2"/></g>`;
+  const nodes=[[180,236],[178,212],[183,188],[179,164],[183,140],[180,118],[182,98]];
+  nodes.forEach(([x,y],k)=>{const s=1.15-k*.08;lv+=leaf(x,y,-20-rnd()*25,s)+leaf(x,y,200+rnd()*25,s);});
+  let fr='';[[166,182,9,'#d8361f'],[156,192,8,'#e2522b'],[170,196,7.5,'#9cc04a'],[196,160,8.5,'#e04a24'],[205,170,7,'#f08a3a'],[160,140,7,'#8fbb44']].forEach(([x,y,r,c])=>{fr+=`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><circle cx="${x-r*.35}" cy="${y-r*.35}" r="${R(r*.28)}" fill="#fff" opacity=".35"/><path d="M${x-3} ${y-r+1}l3 -3 3 3" stroke="#3f7d2c" stroke-width="1.6" fill="none"/>`;});
+  return `<svg class="as-ill" viewBox="0 0 360 300" aria-hidden="true"><defs><linearGradient id="asSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e6f3fb"/><stop offset="1" stop-color="#f6faf3"/></linearGradient></defs>
+  <rect x="0" y="0" width="360" height="300" rx="22" fill="url(#asSky)"/>
+  <path d="M40 252 Q180 92 320 252" fill="none" stroke="#c7d3d8" stroke-width="3"/><path d="M40 252 Q180 92 320 252" fill="rgba(255,255,255,.45)"/>
+  <path d="M0 250h360v50H0z" fill="#a9845c"/><path d="M96 246h168l10 12H86z" fill="#2a2d2e"/>
+  <g class="plant"><path d="M180 248 C178 200 184 150 181 92" stroke="#4f7a35" stroke-width="4.5" fill="none" stroke-linecap="round"/><path d="M181 92 L181 248" stroke="#c9c2a6" stroke-width="1" opacity=".7"/>${lv}${fr}</g>
+  <g class="moth"><animateMotion path="M-30 70 C60 20 120 150 205 128" dur="3.2s" begin=".6s" fill="freeze" calcMode="spline" keyTimes="0;1" keySplines=".42 0 .25 1"/><g transform="scale(1.7)">
+   <ellipse cx="0" cy="0" rx="13" ry="3.6" fill="#8a7c66"/><path d="M-12 -1 L10 -4 L13 0 L10 3 L-12 1z" fill="#9b8f78"/><circle cx="-4" cy="-1" r="1" fill="#2a221a"/><circle cx="3" cy="-2" r="1" fill="#2a221a"/><circle cx="13" cy="0" r="2.6" fill="#6f634f"/><path d="M14 -2 q12 -10 -6 -16M14 -1 q14 -6 -2 -16" stroke="#5a4e40" stroke-width=".8" fill="none"/></g></g></svg>`;}
+const AS_PALM=asIllSVG();
+function asT(ar,en){return EN()?en:ar;}
+function asOpen(){if(!AS.el){AS.el=document.createElement('div');AS.el.className='as';AS.el.setAttribute('role','dialog');AS.el.setAttribute('aria-modal','true');document.body.appendChild(AS.el);
+  AS.el.addEventListener('click',asClick);}
+  AS.el.hidden=false;document.documentElement.style.overflow='hidden';try{voStop();}catch(e){}asRender();}
+function asClose(){AS.phase=null;if(AS.el)AS.el.hidden=true;document.documentElement.style.overflow='';}
+function asLogo(){const o=document.querySelector('.org img');return o?`<div class="as-brand"><img src="${o.src}" alt=""><b>${asT('وقاء','Weqaa')}</b></div>`:'';}
+function asLangSw(){return `<div class="as-lang" role="group" aria-label="Language"><button type="button" data-as-lang="ar" aria-pressed="${state.lang==='ar'}" lang="ar">العربية</button><button type="button" data-as-lang="en" aria-pressed="${state.lang==='en'}" lang="en">English</button></div>`;}
+function asRender(){const el=AS.el,en=EN(),N=AS_ITEMS.length;el.setAttribute('dir',state.lang==='en'?'ltr':'rtl');el.setAttribute('lang',state.lang);let h='';
+  if(AS.phase==='intro'){const resume=AS.rec.pre&&!AS.rec.post;
+    h=`${asLangSw()}${AS_PALM}<h2>${asT('أطلس حافرة الطماطم','Tomato Leafminer Atlas')}</h2>
+    <p class="as-sub">${resume?asT('أهلاً بعودتك. تابع استكشاف الأطلس، وفي النهاية اضغط «أنهِ التجربة» لتعرف مقدار ما تعلّمت.','Welcome back. Keep exploring, then press “Finish” to see how much you learned.')
+      :asT('قبل أن تبدأ، أجب عن 5 أسئلة سريعة لقياس معلوماتك الحالية. لا توجد إجابة صحيحة أو خاطئة الآن، فأجب بما تعرفه.','Before you start, answer 5 quick questions so we know what you already know. No pressure, just answer what you know.')}</p>
+    <button type="button" class="as-btn" data-as="${resume?'close':'start'}">${resume?asT('تابع التجربة','Continue'):asT('ابدأ','Start')}</button>
+    ${resume?'':`<button type="button" class="as-link" data-as="skip">${asT('ادخل الأطلس مباشرة','Go straight to the atlas')}</button>`}`;}
+  else if(AS.phase==='pre'||AS.phase==='post'){const k=AS_ITEMS[AS.i],q=QUIZ[k],pick=AS.picks[AS.i];
+    h=`<div class="as-step"><span>${AS.phase==='pre'?asT('قبل التجربة','Before the atlas'):asT('بعد التجربة','After the atlas')}</span><b>${asT('سؤال','Question')} ${AS.i+1} ${asT('من','of')} ${N}</b></div>
+    <div class="as-prog">${AS_ITEMS.map((_,j)=>`<i class="${j<=AS.i?'done':''}"></i>`).join('')}</div>
+    <div class="as-q"><h3>${asEsc(L2(q.q))}</h3>${q.o.map((o,j)=>`<button type="button" class="as-opt" data-pick="${j}" aria-pressed="${pick===j}"><i></i><span>${asEsc(L2(o))}</span></button>`).join('')}
+      <button type="button" class="as-opt idk" data-pick="-1" aria-pressed="${pick===-1}"><i></i><span>${asT('لا أعرف','I don’t know')}</span></button></div>
+    <div class="as-nav">${AS.i>0?`<button type="button" class="as-link" data-as="back">${asT('السابق','Back')}</button>`:'<span></span>'}
+      <button type="button" class="as-btn" data-as="next" ${pick===undefined?'disabled':''}>${AS.i<N-1?asT('التالي','Next'):asT('اعرض النتيجة','See result')}</button></div>
+    ${AS.phase==='pre'?`<button type="button" class="as-link" data-as="skip">${asT('تخطَّ الأسئلة','Skip the questions')}</button>`:`<button type="button" class="as-link" data-as="close">${asT('ارجع للأطلس','Back to the atlas')}</button>`}`;}
+  else if(AS.phase==='ready'){h=`${AS_PALM}<h2>${asT('جاهز للاستكشاف','Ready to explore')}</h2>
+    <p class="as-sub">${asT('تجوّل في أقسام الأطلس وحرّك المجسمات. وعند الانتهاء اضغط «أنهِ التجربة» في شريط الأقسام، وأجب عن الأسئلة نفسها لترى الفرق.','Explore the sections and move the 3D models. When you are done, press “Finish” in the section bar and answer the same questions to see the difference.')}</p>
+    <button type="button" class="as-btn" data-as="close">${asT('ادخل الأطلس','Enter the atlas')}</button>`;}
+  else if(AS.phase==='result'){const pre=AS.rec.pre,post=AS.rec.post,d=pre?post.score-pre.score:null;
+    const msg=d===null?asT('هذه نتيجتك بعد التجربة.','Here is your score after the atlas.'):d>0?asT(`تحسّنت ${d===1?'إجابة واحدة':d===2?'إجابتان':d+' إجابات'}`,`+${d} correct`):d===0?asT('النتيجة نفسها','Same score'):asT(`${d} عن القبلي`,`${d} vs before`);
+    const arrow='<svg class="as-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    h=`<h2>${post.score===N?asT('ممتاز! 🍅','Excellent! 🍅'):asT('نتيجتك','Your result')}</h2>
+    <div class="as-res"><div class="as-sc"><span>${asT('قبل','Before')}</span><b>${pre?pre.score:'–'}</b><small>${asT('من','of')} ${N}</small></div>${arrow}<div class="as-sc post"><span>${asT('بعد','After')}</span><b>${post.score}</b><small>${asT('من','of')} ${N}</small></div></div>
+    <div class="as-delta${d>0?'':' flat'}">${msg}</div>
+    <div class="as-rev">${AS_ITEMS.map((k,j)=>{const q=QUIZ[k],a=post.answers[j],ok=a===q.a,b=pre?pre.answers[j]:null;
+      return `<div class="as-ri"><b>${asEsc(L2(q.q))}</b><span class="${ok?'ok':'no'}">${ok?'✓':'✗'} ${asEsc(L2(q.o[q.a]))}</span><span>${asEsc(L2(q.e))}</span>${pre?`<span class="mk">${asT('قبل:','Before:')} ${b===q.a?'✓':'✗'} · ${asT('بعد:','After:')} ${ok?'✓':'✗'}</span>`:''}</div>`;}).join('')}</div>
+    <div class="as-row"><button type="button" class="as-btn" data-as="close">${asT('ارجع للأطلس','Back to the atlas')}</button><button type="button" class="as-ghost" data-as="again">${asT('تجربة جديدة','Start over')}</button></div>`;}
+  el.innerHTML=`<div class="as-card">${AS.phase==='pre'||AS.phase==='post'?'':asLogo()}${h}</div>`;
+  const f=el.querySelector('.as-btn:not([disabled])')||el.querySelector('button');if(f)f.focus({preventScroll:true});}
+function asStartQuiz(phase){AS.phase=phase;AS.i=0;AS.picks=[];AS.t0=Date.now();asRender();}
+function asFinishQuiz(){const answers=AS.picks.slice(),score=AS_ITEMS.reduce((s,k,j)=>s+(answers[j]===QUIZ[k].a?1:0),0),r={score,answers,sec:Math.round((Date.now()-AS.t0)/1000),at:Date.now()};
+  if(AS.phase==='pre'){AS.rec.pre=r;asSave();asEmit('pre',r);AS.phase='ready';}else{AS.rec.post=r;asSave();asEmit('post',r);AS.phase='result';}
+  asRender();renderTabs();}
+function asClick(e){const lg=e.target.closest('[data-as-lang]');if(lg){setLang(lg.dataset.asLang);asRender();return;}
+  const p=e.target.closest('[data-pick]');if(p){AS.picks[AS.i]=+p.dataset.pick;asRender();return;}
+  const b=e.target.closest('[data-as]');if(!b)return;const a=b.dataset.as;
+  if(a==='start')asStartQuiz('pre');
+  else if(a==='skip'){asEmit('skip',null);asClose();}
+  else if(a==='close')asClose();
+  else if(a==='back'){AS.i=Math.max(0,AS.i-1);asRender();}
+  else if(a==='next'){if(AS.picks[AS.i]===undefined)return;if(AS.i<AS_ITEMS.length-1){AS.i++;asRender();}else asFinishQuiz();}
+  else if(a==='again'){asNew();AS.phase='intro';asRender();}}
+function asIntro(){AS.phase='intro';asOpen();}
+function asFinish(){asStartQuiz('post');asOpen();}
+{const _sl=setLang;setLang=function(l){_sl(l);if(AS.phase&&AS.el&&!AS.el.hidden)asRender();};}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&AS.phase&&AS.phase!=='pre'&&AS.phase!=='post'&&AS.phase!=='intro')asClose();});
+/* finish entry points: last pill in the section bar, and the next-button of the last section */
+const FIN_ICON='<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>';
+{const _rt=renderTabs;renderTabs=function(){_rt();tabsEl.insertAdjacentHTML('beforeend',`<button class="tab finish" type="button" data-finish><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${FIN_ICON}</svg><span>${asT('أنهِ التجربة','Finish')}</span></button>`);};}
+{const _rp=renderPanel;renderPanel=function(){_rp();const nav=content.querySelector('.chap-nav');if(nav&&!nav.querySelector('.nx'))nav.insertAdjacentHTML('beforeend',`<button type="button" class="fin" data-finish>${asT('أنهِ التجربة وقِس ما تعلّمت','Finish and measure what you learned')}${CHEV}</button>`);};}
+document.addEventListener('click',e=>{if(e.target.closest('[data-finish]'))asFinish();});
+/* exhibition kiosk: each new visitor who wakes the screen gets a fresh intro + pre-test */
+{const _sa=stopAttract;stopAttract=function(){_sa();asNew();asIntro();};}
+{const _st=startAttract;startAttract=function(){if(AS.phase)asClose();_st();};}
+/* section views for engagement reporting: window event 'atlas-view' and parent.postMessage({type:'weqaa-atlas-view',...}); no personal data */
+{const _sv=setTab;setTab=function(id){_sv(id);const d={session:AS.rec?AS.rec.sid:null,tab:id,lang:state.lang,kiosk:!!expo,at:new Date().toISOString()};
+  try{window.dispatchEvent(new CustomEvent('atlas-view',{detail:d}));}catch(e){}try{if(window.parent!==window)window.parent.postMessage(Object.assign({type:'weqaa-atlas-view'},d),'*');}catch(e){}};}
+
 let initLang='ar';try{const q=new URLSearchParams(location.search).get('lang')||(/(^|[#&])lang=en/.test(location.hash)?'en':'');initLang=q||localStorage.getItem('weqaa-tuta-lang')||'ar';}catch(e){}
 setTab('moth',true);if(initLang==='en')setLang('en');
 if(/expo/.test(location.hash)){setExpo(true);startAttract();}
+else if(!/[?&]intro=0/.test(location.search))asIntro();
 requestAnimationFrame(frame);
 
 })();
@@ -1389,7 +1580,7 @@ mq.addEventListener&&mq.addEventListener('change',()=>{if(!mq.matches)setBig(fal
 </style>
 <script>(function(){
 /* the hint: once per device, after loading and any welcome quiz, gone on the first touch or after 7 s */
-let seen=false;try{seen=localStorage.getItem('weqaa-coach')==='1';}catch(e){}
+let seen=false;try{seen=localStorage.getItem('weqaa-coach-tomato')==='1';}catch(e){}
 const st=document.getElementById('stage');
 if(!seen&&st&&!/[?&]intro=0/.test(location.search)||(!seen&&st&&/[?&]coach=1/.test(location.search))){
   const c=document.createElement('div');c.className='coach';c.setAttribute('role','status');
@@ -1398,7 +1589,7 @@ if(!seen&&st&&!/[?&]intro=0/.test(location.search)||(!seen&&st&&/[?&]coach=1/.te
   st.appendChild(c);
   const fill=()=>{c.querySelector('b').textContent=en()?'Drag to turn the scene':'اسحب بإصبعك لتدوير المشهد';c.querySelector('span').textContent=en()?'Tap the numbers to learn about each point':'واضغط الأرقام لتعرف كل نقطة';};
   let shown=false,done=false;
-  const end=()=>{if(done)return;done=true;c.classList.remove('on');setTimeout(()=>c.remove(),450);try{localStorage.setItem('weqaa-coach','1');}catch(e){}};
+  const end=()=>{if(done)return;done=true;c.classList.remove('on');setTimeout(()=>c.remove(),450);try{localStorage.setItem('weqaa-coach-tomato','1');}catch(e){}};
   const busy=()=>!!document.getElementById('boot')||!!document.querySelector('.as:not([hidden])')||(document.getElementById('attract')&&!document.getElementById('attract').hidden)||document.documentElement.classList.contains('expo');
   const tick=()=>{if(done)return;if(busy()){setTimeout(tick,700);return;}if(!shown){shown=true;fill();setTimeout(()=>{c.classList.add('on');setTimeout(end,7000);},600);}};
   st.addEventListener('pointerdown',()=>{if(shown)end();},{passive:true});
