@@ -419,6 +419,7 @@ html.expo .tab{font-size:16px;min-height:52px;padding:0 18px}html.expo .tab svg{
 html.expo .as-q h3{font-size:22px}html.expo .as-opt{font-size:18px;padding:15px 16px}
 @media (prefers-reduced-motion:reduce){.as-card{animation:none!important}}
 .as-ill .lf{fill:#3f8a3a}.as-ill .vn{stroke:#a8d08a;stroke-width:1;fill:none}.as-ill{width:min(300px,80%);justify-self:center;height:auto}
+#stage.far #pins,#stage.far #pinlines{opacity:0;pointer-events:none}#pins,#pinlines{transition:opacity .3s}
 </style>
 </head>
 <body>
@@ -750,7 +751,7 @@ const GHG=new THREE.Group();field.add(GHG);
 {const far=new THREE.Group(),fm=new THREE.MeshStandardMaterial({color:col('#e9ebe6'),roughness:.6});
   const prof=ghProfile(16);const sh=new THREE.Shape();prof.forEach((p,i)=>i?sh.lineTo(p.z,p.y):sh.moveTo(p.z,p.y));sh.closePath();
   const eg=new THREE.ExtrudeGeometry(sh,{depth:GH.L,bevelEnabled:false});eg.rotateY(Math.PI/2);eg.translate(-GH.L/2,0,0);
-  [-9.5,9.5].forEach(z=>{const m=new THREE.Mesh(eg,fm);m.position.z=z;m.castShadow=true;far.add(m);});far.scale.set(1,1,1);field.add(far);
+  field.add(far);
   const N=240,R=105,pos=[],cs=[],c1=col('#b9a98e'),c2=col('#d6cbb6');const hh=a=>3.5+3*Math.sin(a*2+1)+2.2*Math.sin(a*5+.4)+1.2*Math.sin(a*11);
   for(let k=0;k<N;k++){const a=k/N*Math.PI*2,a2=(k+1)/N*Math.PI*2,h1=hh(a),h2=hh(a2);const P=(a,y,r)=>pos.push(Math.sin(a)*r,y,Math.cos(a)*r);
     P(a,0,R);P(a2,0,R);P(a,h1,R+6);P(a2,0,R);P(a2,h2,R+6);P(a,h1,R+6);for(let q=0;q<6;q++){const c=q===2||q===4||q===5?c2:c1;cs.push(c.r,c.g,c.b);}}
@@ -770,7 +771,7 @@ const GHG=new THREE.Group();field.add(GHG);
   const plotM=new THREE.MeshStandardMaterial({map:rowTex,roughness:.95});
   const plot=(x,z,w,d,rot=0)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,d),plotM.clone());m.material.map=rowTex.clone();m.material.map.needsUpdate=true;m.material.map.repeat.set(w/4,d/2);m.rotation.set(-Math.PI/2,0,rot);m.position.set(x,.02,z);m.receiveShadow=true;F.add(m);};
   const crops=[];const plot2=(x,z,w,d)=>{plot(x,z,w,d);for(let zz=z-d/2+.6;zz<z+d/2;zz+=1.1)for(let xx=x-w/2+.4;xx<x+w/2;xx+=.65)crops.push([xx+(rnd()-.5)*.15,zz]);};
-  plot2(-31,0,20,24);plot2(38,-26,16,18);plot2(38,26,16,18);plot2(-4,-34,36,14);plot2(0,35,40,14);
+  plot2(-31,0,20,24);plot2(38,-26,16,18);plot2(38,26,16,18);plot2(18,-36,20,10);plot2(18,36,20,10);
   {const im=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.42,0),new THREE.MeshStandardMaterial({color:col('#ffffff'),roughness:.85,flatShading:true}),crops.length),m=new THREE.Matrix4(),q=new THREE.Quaternion(),c2=new THREE.Color();
    crops.forEach(([x,z],i)=>{const s=.7+rnd()*.5;q.setFromAxisAngle(UP,rnd()*6);m.compose(new V3(x,.18*s,z),q,new V3(s,s*.6,s));im.setMatrixAt(i,m);im.setColorAt(i,c2.setHSL(.27+rnd()*.05,.45,.28+rnd()*.08));});im.receiveShadow=true;F.add(im);}
   /* farm track past the door */
@@ -781,9 +782,11 @@ const GHG=new THREE.Group();field.add(GHG);
   /* more tunnels in a row, as on a real greenhouse farm */
   {const prof=ghProfile(16),sh=new THREE.Shape();prof.forEach((p,i)=>i?sh.lineTo(p.z,p.y):sh.moveTo(p.z,p.y));sh.closePath();
     const eg=new THREE.ExtrudeGeometry(sh,{depth:GH.L,bevelEnabled:false});eg.rotateY(Math.PI/2);eg.translate(-GH.L/2,0,0);
-    const tm=new THREE.MeshStandardMaterial({color:col('#e3eae1'),roughness:.45,transparent:true,opacity:.86}),hoopM=std('#b9bdbf',{roughness:.4,metalness:.6}),rowBox=new THREE.BoxGeometry(GH.L-1.5,1.1,.6),rowM=new THREE.MeshStandardMaterial({color:col('#4d7f3a'),roughness:.9});
-    [[-20,-9.5],[-20,9.5],[-20,0],[0,-19],[0,19],[-20,-19],[-20,19],[33,0],[33,-9.5],[33,9.5]].forEach(([x,z])=>{const m=new THREE.Mesh(eg,tm);m.position.set(x,0,z);m.castShadow=true;F.add(m);
-      for(const rz of[-2.2,0,2.2]){const rb=new THREE.Mesh(rowBox,rowM);rb.position.set(x,.55,z+rz);F.add(rb);}for(let k=0;k<=8;k++){const cu=new THREE.CatmullRomCurve3(prof.map(p=>p.clone().setX(x-GH.L/2+k*2)).map(v=>v.setZ(v.z+z)));F.add(new THREE.Mesh(new THREE.TubeGeometry(cu,24,.03,4,false),hoopM));}});}
+    const tm=new THREE.MeshStandardMaterial({color:col('#eef2ec'),roughness:.4,transparent:true,opacity:.5,side:THREE.DoubleSide,depthWrite:false}),hoopM=std('#b9bdbf',{roughness:.4,metalness:.6}),nPl=[];
+    [[-21,-14],[-21,14],[-21,0],[0,-14],[0,14],[-21,-28],[-21,28],[0,-28],[0,28],[33,0],[33,-14],[33,14]].forEach(([x,z])=>{const m=new THREE.Mesh(eg,tm);m.position.set(x,0,z);m.castShadow=true;F.add(m);
+      for(const rz of[-2.2,0,2.2])for(let px=x-GH.L/2+1;px<x+GH.L/2-.8;px+=.55)nPl.push([px,z+rz]);for(let k=0;k<=8;k++){const cu=new THREE.CatmullRomCurve3(prof.map(p=>p.clone().setX(x-GH.L/2+k*2)).map(v=>v.setZ(v.z+z)));F.add(new THREE.Mesh(new THREE.TubeGeometry(cu,24,.03,4,false),hoopM));}});
+  {const im=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.35,0),new THREE.MeshStandardMaterial({color:col('#ffffff'),roughness:.85,flatShading:true}),nPl.length),m=new THREE.Matrix4(),q=new THREE.Quaternion(),c2=new THREE.Color();
+    nPl.forEach(([x,z],i)=>{const s=.8+rnd()*.4;q.setFromAxisAngle(UP,rnd()*6);m.compose(new V3(x,.75*s,z),q,new V3(s,s*2.2,s*.9));im.setMatrixAt(i,m);im.setColorAt(i,c2.setHSL(.28+rnd()*.04,.42,.27+rnd()*.07));});F.add(im);}}
   /* windbreak hedge (conocarpus) on the farm edges */
   {const hg=new THREE.IcosahedronGeometry(1,1),hm=new THREE.MeshStandardMaterial({color:col('#3f6b34'),roughness:.9,flatShading:true});const pts=[];
     for(let x=-46;x<=46;x+=1.6){pts.push([x,-46],[x,46]);}for(let z=-44;z<=44;z+=1.6){pts.push([-46,z]);}
@@ -797,14 +800,14 @@ const GHG=new THREE.Group();field.add(GHG);
     const frG=(()=>{const g=new THREE.PlaneGeometry(3.2,.9,10,1);g.translate(1.6,0,0);const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i);p.setY(i,p.getY(i));p.setZ(i,0);p.setY(i,p.getY(i)*1);p.setZ(i,0);p.setX(i,x);}
       /* droop: bend down along its length */for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);p.setXYZ(i,x,-.12*x*x,y);}g.computeVertexNormals();return g;})();
     const trunkM=new THREE.MeshStandardMaterial({map:ringT,roughness:.95}),frM=new THREE.MeshStandardMaterial({map:frT,alphaTest:.4,side:THREE.DoubleSide,roughness:.8,envMapIntensity:.5});
-    const spots=[];for(let z=-40;z<=40;z+=7)if(Math.abs(z)>5)spots.push([19.5,z]);spots.push([20.5,-5.5],[20.5,5.5],[12,-16],[4,-15.5]);for(let x=-40;x<=40;x+=8)spots.push([x,-42],[x,42]);for(let z=-36;z<=36;z+=8)spots.push([-42,z]);
+    const spots=[];for(let z=-40;z<=40;z+=7)if(Math.abs(z)>5)spots.push([19.5,z]);spots.push([20.5,-5.5],[20.5,5.5],[12,-21],[-10,-21],[12,21]);for(let x=-40;x<=40;x+=8)spots.push([x,-42],[x,42]);for(let z=-36;z<=36;z+=8)spots.push([-42,z]);
     const NF=18,tIm=new THREE.InstancedMesh(trunkG,trunkM,spots.length),fIm=new THREE.InstancedMesh(frG,frM,spots.length*NF),m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler();
     spots.forEach(([x,z],i)=>{const s=.85+rnd()*.35,h=6.2*s;q.setFromAxisAngle(UP,rnd()*6);m.compose(new V3(x,0,z),q,new V3(s,s,s));tIm.setMatrixAt(i,m);
       for(let k=0;k<NF;k++){const a=k/NF*Math.PI*2+rnd()*.2,up=k%3===0?.5:k%3===1?.1:-.25;e.set(0,a,up+rnd()*.15,'YZX');q.setFromEuler(e);m.compose(new V3(x+.12*s,h,z+.04*s),q,new V3(s,s,s));fIm.setMatrixAt(i*NF+k,m);}});
     tIm.castShadow=fIm.castShadow=true;F.add(tIm,fIm);}
   /* simple wire fence around the plot */
-  {const pm=std('#8a8d8f',{roughness:.5,metalness:.5});for(let x=-12;x<=13;x+=2.5)for(const z of[-13.5,13.5])F.add(seg(new V3(x,0,z),new V3(x,1.3,z),.03,pm,5));
-    for(const z of[-13.5,13.5])for(const y of[.45,.9,1.25])F.add(seg(new V3(-12,y,z),new V3(13,y,z),.006,pm,3));}
+  {const pm=std('#8a8d8f',{roughness:.5,metalness:.5});for(let x=-12;x<=13;x+=2.5)for(const z of[-10.5,10.5])F.add(seg(new V3(x,0,z),new V3(x,1.3,z),.03,pm,5));
+    for(const z of[-10.5,10.5])for(const y of[.45,.9,1.25])F.add(seg(new V3(-12,y,z),new V3(13,y,z),.006,pm,3));}
 }
 /* beds: black mulch strips on sandy soil, drip lines; planted for x<8, bare (pre-planting) beyond */
 const BED={w:.8,h:.12,gap:2.2,x0:-7.4,x1:7,rows:[-2.2,0,2.2],plant1:3.2};
@@ -1027,8 +1030,8 @@ class Orbit{
       this.yaw+=dy*k;this.pitch+=(this.goal.pitch-this.pitch)*k;this.dist+=(this.goal.dist-this.dist)*k;this.target.lerp(this.goal.target,k);
       if(Math.abs(dy)<.002&&Math.abs(this.goal.dist-this.dist)<.005&&this.target.distanceTo(this.goal.target)<.003)this.goal=null;}
     else{this.idle+=dt;if(attract&&this.idle>4&&!RM&&state.active===null)this.yaw+=dt*this.lim.spin;}}
-  apply(c){const cp=Math.cos(this.pitch),d=this.dist;c.position.set(this.target.x+d*cp*Math.sin(this.yaw),this.target.y+d*Math.sin(this.pitch),this.target.z+d*cp*Math.cos(this.yaw));
-    if(this===oField&&Math.abs(this.target.x)<GH.L/2+.2&&Math.abs(this.target.z)<GH.W/2){c.position.x=Math.max(-GH.L/2+.4,Math.min(GH.L/2+2.5,c.position.x));c.position.z=Math.max(-GH.W/2+.4,Math.min(GH.W/2-.4,c.position.z));c.position.y=Math.max(.35,Math.min(GH.ridge-.4,c.position.y));}
+  apply(c){let pt=this.pitch;const fl=this.lim.farLift;if(fl&&this.dist>fl[0]){const k=Math.min(1,(this.dist-fl[0])/(fl[1]-fl[0]));pt=Math.max(pt,k*k*(3-2*k)*fl[2]);}const cp=Math.cos(pt),d=this.dist;c.position.set(this.target.x+d*cp*Math.sin(this.yaw),this.target.y+d*Math.sin(pt),this.target.z+d*cp*Math.cos(this.yaw));if(this.lim.floor!=null&&c.position.y<this.lim.floor)c.position.y=this.lim.floor;
+    if(this===oField&&Math.abs(this.target.x)<GH.L/2+.2&&Math.abs(this.target.z)<GH.W/2){const k=Math.min(1,Math.max(0,(10-this.dist)/4));if(k>0){const fx=c.position.x,fz=c.position.z,fy=c.position.y;const cx=Math.max(-GH.L/2+.4,Math.min(GH.L/2+2.5,fx)),cz=Math.max(-GH.W/2+.4,Math.min(GH.W/2-.4,fz)),cy=Math.max(.35,Math.min(GH.ridge-.4,fy));c.position.set(fx+(cx-fx)*k,fy+(cy-fy)*k,fz+(cz-fz)*k);}}
     c.lookAt(this.target);}
 }
 const W=(o,v)=>{o.updateWorldMatrix(true,false);return o.localToWorld(v.clone());};
@@ -1046,7 +1049,7 @@ const VIEWS={
   control:()=>({yaw:-1.45,pitch:.18,dist:4.2,target:new V3(.6,1.05,.9)}),
   quiz:()=>({yaw:-.6,pitch:.42,dist:4.2,target:W(MOTH,new V3(0,.25,0))})};
 const toV=v=>Object.assign({},v);
-const oField=new Orbit({yaw:.25,pitch:.15,dist:3,tgt:[0,1,0]},{pitch:[-.05,1.1],dist:[.6,8],spin:.08});
+const oField=new Orbit({yaw:.25,pitch:.15,dist:3,tgt:[0,1,0]},{pitch:[-.05,1.1],dist:[.6,30],spin:.08,floor:.35,farLift:[8,30,.5]});
 const oSpec=new Orbit({yaw:-.6,pitch:.42,dist:4.2,tgt:[0,.3,0]},{pitch:[.05,1.45],dist:[1.2,22],spin:.1});
 let scene=spec,orbit=oSpec;
 const ptrs=new Map();let pinch0=0,dist0=0;
@@ -1328,7 +1331,7 @@ function frame(now){if(!frame.booted){frame.booted=1;const bt=document.getElemen
         const c=lightPull?AP.water.clone().add(new V3(0,.12,0)):f.c;const r=lightPull?.25+f.r*.15:f.r;
         f.g.position.set(c.x+Math.cos(a)*r,c.y+Math.sin(a*1.7)*.12+(lightPull?.05:0),c.z+Math.sin(a)*r*.7);f.g.rotation.y=-a+Math.PI;});
       if(AP.mist&&PG.control.visible){const p=AP.mist.geometry.attributes.position;for(let i=0;i<p.count;i++){let y=p.getY(i)-dt*.15;if(y<.5)y=1.3;p.setY(i,y);}p.needsUpdate=true;}}}
-  if(renderer){renderer.toneMappingExposure=scene===spec?.78:.95;renderer.render(scene,cam);updatePins();}
+  {const far=scene===field&&oField.dist>9.5;if(far!==frame.far){frame.far=far;stageEl.classList.toggle('far',far);}}if(renderer){renderer.toneMappingExposure=scene===spec?.78:.95;renderer.render(scene,cam);updatePins();}
   requestAnimationFrame(frame);}
 {const _rp=renderPanel;renderPanel=function(){_rp();const nav=content.querySelector('.chap-nav');if(!nav||content.querySelector('.chap-prog'))return;const N=TABS.length,i=TABS.findIndex(x=>x[0]===state.tab),en=state.lang==='en';
   const ar=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);const lb=en?'Section '+(i+1)+' of '+N:'القسم '+ar(i+1)+' من '+ar(N);
