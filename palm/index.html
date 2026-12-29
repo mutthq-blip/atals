@@ -2629,7 +2629,7 @@ function asRender(){const el=AS.el,en=EN(),N=AS_ITEMS.length;el.setAttribute('di
     <p class="as-sub">${asT('تجوّل في أقسام الأطلس وحرّك المجسمات. وعند الانتهاء اضغط «أنهِ التجربة» في شريط الأقسام، وأجب عن الأسئلة نفسها لترى الفرق.','Explore the sections and move the 3D models. When you are done, press “Finish” in the section bar and answer the same questions to see the difference.')}</p>
     <button type="button" class="as-btn" data-as="close">${asT('ادخل الأطلس','Enter the atlas')}</button>`;}
   else if(AS.phase==='result'){const pre=AS.rec.pre,post=AS.rec.post,d=pre?post.score-pre.score:null;
-    const msg=d===null?asT('هذه نتيجتك بعد التجربة.','Here is your score after the atlas.'):d>0?asT(`تحسّنت ${d} ${d===1?'إجابة':d===2?'إجابتين':'إجابات'}`,`+${d} correct`):d===0?asT('النتيجة نفسها','Same score'):asT(`${d} عن القبلي`,`${d} vs before`);
+    const msg=d===null?asT('هذه نتيجتك بعد التجربة.','Here is your score after the atlas.'):d>0?asT(`تحسّنت ${d===1?'إجابة واحدة':d===2?'إجابتان':d+' إجابات'}`,`+${d} correct`):d===0?asT('النتيجة نفسها','Same score'):asT(`${d} عن القبلي`,`${d} vs before`);
     const arrow='<svg class="as-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
     h=`<h2>${post.score===N?asT('ممتاز! 🌴','Excellent! 🌴'):asT('نتيجتك','Your result')}</h2>
     <div class="as-res"><div class="as-sc"><span>${asT('قبل','Before')}</span><b>${pre?pre.score:'–'}</b><small>${asT('من','of')} ${N}</small></div>${arrow}<div class="as-sc post"><span>${asT('بعد','After')}</span><b>${post.score}</b><small>${asT('من','of')} ${N}</small></div></div>
@@ -2653,7 +2653,7 @@ function asClick(e){const lg=e.target.closest('[data-as-lang]');if(lg){setLang(l
   else if(a==='next'){if(AS.picks[AS.i]===undefined)return;if(AS.i<AS_ITEMS.length-1){AS.i++;asRender();}else asFinishQuiz();}
   else if(a==='again'){asNew();AS.phase='intro';asRender();}}
 function asIntro(){AS.phase='intro';asOpen();}
-function asFinish(){asStartQuiz('post');asOpen();}
+function asFinish(){AS.phase='post';AS.i=0;AS.picks=[];AS.t0=Date.now();asOpen();}
 document.addEventListener('atlas-lang',()=>{if(AS.phase&&AS.el&&!AS.el.hidden)asRender();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&AS.phase&&AS.phase!=='pre'&&AS.phase!=='post'&&AS.phase!=='intro')asClose();});
 /* finish entry points: last pill in the section bar, and the next-button of the last section */
