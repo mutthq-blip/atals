@@ -423,6 +423,16 @@ html.expo .as-q h3{font-size:22px}html.expo .as-opt{font-size:18px;padding:15px 
 </style>
 <style>html.lang-ur{--f-disp:"Noto Naskh Arabic","IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;--f-body:"Noto Naskh Arabic","IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif}html.lang-ur body,html.lang-ur .as{line-height:1.85}
 </style>
+<style>
+.fx-veil{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .2s ease;background:radial-gradient(120% 100% at 50% 45%,#f7faf5 0%,#e9f0e6 100%)}
+.fx-cap{position:absolute;inset-inline-start:50%;bottom:22%;transform:translate(50%,8px);z-index:4;pointer-events:none;opacity:0;transition:opacity .5s,transform .5s;
+  font:600 clamp(18px,2.6vw,30px)/1.3 var(--f-disp);color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.5);white-space:nowrap}
+[dir="ltr"] .fx-cap,.app[dir="ltr"] .fx-cap{transform:translate(-50%,8px)}
+.fx-cap.on{opacity:1;transform:translate(50%,0)}.app[dir="ltr"] .fx-cap.on{transform:translate(-50%,0)}
+.fx-skip{display:none;position:absolute;inset-inline-start:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;border:0;border-radius:999px;padding:9px 16px;background:rgba(17,25,39,.55);color:#fff;font:600 14px/1 var(--f-body);backdrop-filter:blur(6px);cursor:pointer}
+#stage.cine .fx-skip{display:block}
+#stage.cine .pins,#stage.cine .pinlines,#stage.cine .stage-tools,#stage.cine .top,#stage.cine #hint,#stage.cine .coach{opacity:0!important;pointer-events:none!important;transition:opacity .3s}
+</style>
 </head>
 <body>
 <div id="boot" dir="rtl" role="status" aria-live="polite" style="position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:linear-gradient(180deg,#f3f7f4,#e6efe9);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;color:#0f3d2a;transition:opacity .45s ease">
@@ -1547,13 +1557,13 @@ expoBtn.addEventListener('click',()=>setExpo(!expo));
 let last=performance.now(),clock=0;
 function frame(now){if(!frame.booted){frame.booted=1;const bt=document.getElementById('boot');if(bt){bt.classList.add('done');setTimeout(()=>bt.remove(),600);}}const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;PK.WIND.uTime.value=clock;
   {const ah=state.active!==null&&curHS[state.active];if(ah&&ah.follow&&!orbit.goal)orbit.target.lerp(ah.p(),1-Math.exp(-dt*3));}
-  orbit.update(dt);orbit.apply(cam);
-  if(!RM){if(scene===spec){LARVA.userData.anim(clock);}
+  if(!FX.cineStep(dt)){orbit.update(dt);orbit.apply(cam);}const NGT=FX.stepNight(dt);const LIVE=FX.stepLarva(dt,clock);
+  if(!RM){if(scene===spec){if(!LIVE)LARVA.userData.anim(clock);}
     else{flyers.forEach(f=>{if(!f.g.visible)return;const a=clock*f.sp+f.ph;const lightPull=state.tab==='control'?1:0;
         const c=lightPull?AP.water.clone().add(new V3(0,.12,0)):f.c;const r=lightPull?.25+f.r*.15:f.r;
         f.g.position.set(c.x+Math.cos(a)*r,c.y+Math.sin(a*1.7)*.12+(lightPull?.05:0),c.z+Math.sin(a)*r*.7);f.g.rotation.y=-a+Math.PI;});
       if(AP.mist&&PG.control.visible){const p=AP.mist.geometry.attributes.position;for(let i=0;i<p.count;i++){let y=p.getY(i)-dt*.15;if(y<.5)y=1.3;p.setY(i,y);}p.needsUpdate=true;}}}
-  {const far=scene===field&&oField.dist>9.5;if(far!==frame.far){frame.far=far;stageEl.classList.toggle('far',far);}}if(renderer){renderer.toneMappingExposure=scene===spec?.78:.95;renderer.render(scene,cam);updatePins();}
+  {const far=scene===field&&oField.dist>9.5;if(far!==frame.far){frame.far=far;stageEl.classList.toggle('far',far);}}if(renderer){renderer.toneMappingExposure=scene===spec?.78:.95*(1-.42*NGT);renderer.render(scene,cam);updatePins();}
   requestAnimationFrame(frame);}
 {const _rp=renderPanel;renderPanel=function(){_rp();const nav=content.querySelector('.chap-nav');if(!nav||content.querySelector('.chap-prog'))return;const N=TABS.length,i=TABS.findIndex(x=>x[0]===state.tab),en=state.lang==='en';
   const ar=n=>String(n).replace(/[0-9]/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);const lb=en?'Section '+(i+1)+' of '+N:state.lang==='ur'?'حصہ '+(i+1)+' از '+N:'القسم '+ar(i+1)+' من '+ar(N);
@@ -1614,7 +1624,7 @@ function asT(ar,en){return EN()?en:state.lang==='ur'?urT(ar,en):ar;}
 function asOpen(){if(!AS.el){AS.el=document.createElement('div');AS.el.className='as';AS.el.setAttribute('role','dialog');AS.el.setAttribute('aria-modal','true');document.body.appendChild(AS.el);
   AS.el.addEventListener('click',asClick);}
   AS.el.hidden=false;document.documentElement.style.overflow='hidden';try{voStop();}catch(e){}asRender();}
-function asClose(){AS.phase=null;if(AS.el)AS.el.hidden=true;document.documentElement.style.overflow='';}
+function asClose(){const was=AS.phase;AS.phase=null;if(AS.el)AS.el.hidden=true;document.documentElement.style.overflow='';if(was&&was!=='result'&&was!=='post'&&typeof FX!=='undefined'&&FX.playOpening)FX.playOpening();}
 function asLogo(){const o=document.querySelector('.org img');return o?`<div class="as-brand"><img src="${o.src}" alt=""><b>${asT('وقاء','Weqaa')}</b></div>`:'';}
 function asLangSw(){return `<div class="as-lang" role="group" aria-label="Language"><button type="button" data-as-lang="ar" aria-pressed="${state.lang==='ar'}" lang="ar">العربية</button><button type="button" data-as-lang="en" aria-pressed="${state.lang==='en'}" lang="en">English</button><button type="button" data-as-lang="ur" aria-pressed="${state.lang==='ur'}" lang="ur">اردو</button></div>`;}
 function asRender(){const el=AS.el,en=EN(),N=AS_ITEMS.length;el.setAttribute('dir',state.lang==='en'?'ltr':'rtl');el.setAttribute('lang',state.lang);let h='';
@@ -1675,6 +1685,81 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-finish]'))asFin
 {const _sv=setTab;setTab=function(id){_sv(id);const d={session:AS.rec?AS.rec.sid:null,tab:id,lang:state.lang,kiosk:!!expo,at:new Date().toISOString()};
   try{window.dispatchEvent(new CustomEvent('atlas-view',{detail:d}));}catch(e){}try{if(window.parent!==window)window.parent.postMessage(Object.assign({type:'weqaa-atlas-view'},d),'*');}catch(e){}};}
 
+/* ================= experience polish: scene transitions, opening shot, night for light traps, live larva ================= */
+const FX={cine:null,night:0,live:0};
+{/* fade veil over the 3D canvas */
+  const veil=document.createElement('div');veil.className='fx-veil';stageEl.insertBefore(veil,canvas.nextSibling);
+  FX.fade=(to,ms,done)=>{veil.style.transitionDuration=ms+'ms';veil.style.opacity=to;if(done)setTimeout(done,ms+20);};
+  /* caption for the opening shot */
+  const cap=document.createElement('div');cap.className='fx-cap';stageEl.appendChild(cap);
+  const skip=document.createElement('button');skip.type='button';skip.className='fx-skip';stageEl.appendChild(skip);
+  FX.cap=(txt)=>{if(!txt){cap.classList.remove('on');return;}cap.classList.remove('on');void cap.offsetWidth;cap.textContent=txt;cap.classList.add('on');};
+  const T3=(ar,en,ur)=>state.lang==='en'?en:state.lang==='ur'?ur:ar;
+
+  /* 2. smooth hand-over between the enlarged leaf and the greenhouse */
+  const _st=setTab;
+  setTab=function(id,quiet){const from=scene,to=inField(id)?field:spec;if(FX.cine&&!quiet&&FX.skipCine){_st(id,quiet);FX.skipCine();return;}
+    if(from===to||RM||FX.cine||!frame.booted||!renderer){_st(id,quiet);return;}
+    orbit.to({dist:orbit.dist*(from===spec?.55:1.7)});
+    FX.fade(1,200,()=>{_st(id,quiet);const o=orbit,g=o.goal;
+      if(g){if(to===field){o.yaw=g.yaw+.25;o.pitch=Math.max(.04,g.pitch-.04);o.dist=Math.max(.7,g.dist*.3);o.target.copy(g.target);}
+            else{o.yaw=g.yaw-.35;o.pitch=Math.min(1.3,g.pitch+.4);o.dist=g.dist*2.3;o.target.copy(g.target);}}
+      FX.fade(0,520);});};
+
+  /* 1. opening shot: farm -> greenhouse -> plant -> leaf -> the moth */
+  const KP=[[58,30,34],[34,10,6],[15,1.8,.2],[6,1.5,.3],[1.7,1.3,.55],[.5,1.12,.22]].map(a=>new V3(...a));
+  const KL=[[0,1,0],[0,1.2,0],[0,1.2,0],[0,1.15,0],[0,1.08,0],[0,1.04,0]].map(a=>new V3(...a));
+  const CP=new THREE.CatmullRomCurve3(KP,false,'centripetal'),CL=new THREE.CatmullRomCurve3(KL,false,'centripetal');
+  const DUR=8.2,ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+  const CAPS=[[0,['مزرعة بيوت محمية','A greenhouse farm','گرین ہاؤس فارم']],[3.4,['بيت محمي للطماطم','A tomato greenhouse','ٹماٹر کا گرین ہاؤس']],[5.6,['نبتة الطماطم','The tomato plant','ٹماٹر کا پودا']],[7.2,['ورقة الطماطم','A tomato leaf','ٹماٹر کا پتا']]];
+  const end=()=>{if(!FX.cine)return;FX.cine=null;stageEl.classList.remove('cine');FX.cap('');
+    scene=inField(state.tab)?field:spec;orbit=scene===field?oField:oSpec;FX.fade(0,500);
+    if(scene===spec){oSpec.yaw=.1;oSpec.pitch=1.05;oSpec.dist=9;oSpec.target.set(0,0,0);oSpec.to(viewOf());}
+    setTimeout(()=>{FX.cap(T3('حافرة الطماطم','The tomato leafminer','ٹماٹر لیف مائنر'));setTimeout(()=>FX.cap(''),2600);},350);};
+  const toLeaf=()=>{if(!FX.cine||FX.cine.leaving)return;FX.cine.leaving=1;FX.fade(1,380,end);};
+  FX.cineStep=dt=>{const c=FX.cine;if(!c)return false;const now=performance.now();c.t+=Math.min(.12,(now-(c.last||now))/1000);c.last=now;const k=Math.min(1,c.t/DUR),u=ease(k);
+    cam.position.copy(CP.getPoint(u));cam.lookAt(CL.getPoint(u));
+    while(c.ci<CAPS.length&&c.t>=CAPS[c.ci][0]){FX.cap(T3(...CAPS[c.ci][1]));c.ci++;}
+    if(k>=1)toLeaf();return true;};
+  FX.playOpening=()=>{if(RM||!renderer||expo||FX.cine)return;try{if(sessionStorage.getItem('tuta-open'))return;sessionStorage.setItem('tuta-open','1');}catch(e){}
+    FX.cine={t:0,ci:0};scene=field;stageEl.classList.add('cine');skip.textContent=T3('تخطَّ','Skip','چھوڑیں')+' ›';FX.fade(0,600);};
+  FX.skipCine=()=>{if(FX.cine&&!FX.cine.leaving){FX.cine.leaving=1;FX.fade(1,250,end);}};skip.addEventListener('click',()=>{if(FX.cine){FX.cine.leaving=1;FX.fade(1,250,end);}});
+  canvas.addEventListener('pointerdown',()=>{if(FX.cine&&FX.cine.t>.6){FX.cine.leaving=1;FX.fade(1,250,end);}},true);
+
+  /* 3. night falls when the control section opens: the light traps glow and draw the moths */
+  const hemi=field.children.find(o=>o.isHemisphereLight),sun=field.userData.sun,sky=field.children.find(o=>o.isMesh&&o.material&&o.material.side===THREE.BackSide&&o.material.vertexColors);
+  const h0={i:hemi?hemi.intensity:0,c:hemi?hemi.color.clone():null,g:hemi?hemi.groundColor.clone():null},s0=sun?sun.intensity:0,fog0=field.fog?field.fog.color.clone():null;
+  const NIGHT_SKY=col('#1c2a4a'),NIGHT_H=col('#6f86b8'),NIGHT_G=col('#1a1c24'),NIGHT_FOG=col('#1b2338');
+  const lamps=[],glows=[];PG.control.traverse(o=>{if(o.isMesh&&o.material&&o.material.emissiveIntensity===1.6)lamps.push(o.material);if(o.isPointLight)glows.push([o,o.intensity]);});
+  const halo=(()=>{const c=cv(128),g=c.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(220,240,255,1)');gr.addColorStop(.25,'rgba(170,215,255,.55)');gr.addColorStop(1,'rgba(150,200,255,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);return ctex(c);})();
+  const halos=[];PG.control.traverse(o=>{if(o.isMesh&&o.material&&o.material.emissiveIntensity===1.6){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:halo,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0}));s.scale.setScalar(.9);o.add(s);halos.push(s);}});
+  const lampM=[...new Set(lamps)];const envM=new Map();field.traverse(o=>{if(o.material)[].concat(o.material).forEach(m=>{if(m.isMeshStandardMaterial&&!envM.has(m)&&!lamps.includes(m))envM.set(m,m.envMapIntensity)})});let envN=-1;
+  FX.stepNight=dt=>{const want=scene===field&&state.tab==='control'&&!FX.cine?1:0;FX.night+=(want-FX.night)*(1-Math.exp(-dt*1.6));const n=FX.night<.002?0:FX.night;
+    if(hemi){hemi.intensity=h0.i*(1-.72*n);hemi.color.copy(h0.c).lerp(NIGHT_H,n);hemi.groundColor.copy(h0.g).lerp(NIGHT_G,n);}
+    if(sun)sun.intensity=s0*(1-.93*n);if(sky)sky.material.color.setRGB(1,1,1).lerp(NIGHT_SKY,n*.92);if(fog0)field.fog.color.copy(fog0).lerp(NIGHT_FOG,n);
+    lampM.forEach(m=>m.emissiveIntensity=1.6+5*n);if(Math.abs(n-envN)>.004){envN=n;envM.forEach((v,m)=>m.envMapIntensity=v*(1-.88*n));}glows.forEach(([l,i0])=>l.intensity=i0+3.2*n);halos.forEach(s=>s.material.opacity=.95*n);return n;};
+
+  /* 5. inside view: the larva eats its way forward and the mine grows behind it */
+  const PATH=[[.455,.7],[.48,.725],[.505,.715],[.53,.69],[.555,.695],[.585,.72]];
+  const curve=new THREE.CatmullRomCurve3(PATH.map(([u,v])=>leafPt(u,v,.035)),false,'centripetal');
+  const NS=120,pos=new Float32Array((NS+1)*2*3),idx=[];
+  for(let i=0;i<=NS;i++){const s=i/NS,p=curve.getPointAt(s),tg=curve.getTangentAt(s),side=new V3(-tg.z,0,tg.x).normalize(),w=.035+.09*s;
+    const a=p.clone().addScaledVector(side,w),b=p.clone().addScaledVector(side,-w);a.y=LY(a.x,a.z)+.035;b.y=LY(b.x,b.z)+.035;pos.set([a.x,a.y,a.z,b.x,b.y,b.z],i*6);if(i<NS){const k=i*2;idx.push(k,k+1,k+2,k+1,k+3,k+2);}}
+  const rg=new THREE.BufferGeometry();rg.setAttribute('position',new THREE.BufferAttribute(pos,3));rg.setIndex(idx);rg.computeVertexNormals();
+  const ribbon=new THREE.Mesh(rg,new THREE.MeshStandardMaterial({color:col('#e4e2bd'),roughness:.8,transparent:true,opacity:.92,side:THREE.DoubleSide,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}));ribbon.visible=false;ribbon.renderOrder=3;spec.add(ribbon);
+  const NF=60,frass=new THREE.InstancedMesh(new THREE.SphereGeometry(.012,6,4),std('#2a2014',{roughness:.9}),NF),fm=new THREE.Matrix4(),fr=mulberry(17);
+  for(let i=0;i<NF;i++){const s=i/NF*.97,p=curve.getPointAt(s),tg=curve.getTangentAt(s),side=new V3(-tg.z,0,tg.x).normalize();p.addScaledVector(side,(fr()-.5)*(.05+.1*s));p.y=LY(p.x,p.z)+.04;fm.makeTranslation(p.x,p.y,p.z);frass.setMatrixAt(i,fm);}
+  frass.visible=false;frass.renderOrder=4;spec.add(frass);
+  const home={p:LARVA.position.clone(),r:LARVA.rotation.y,z0:LARVA.userData.z0},CYC=9;
+  FX.stepLarva=(dt,clk)=>{const on=scene===spec&&state.xray&&state.tab==='life'&&!FX.cine;
+    if(!on){if(FX.live){FX.live=0;ribbon.visible=frass.visible=false;LARVA.position.copy(home.p);LARVA.rotation.y=home.r;LARVA.userData.z0=home.z0;}return false;}
+    if(!FX.live){FX.live=1;FX.t0=clk;ribbon.visible=frass.visible=true;}
+    const s=Math.min(.985,((clk-FX.t0)%CYC)/(CYC-1.2)),grow=Math.max(.001,s);
+    rg.setDrawRange(0,Math.floor(grow*NS)*6);frass.count=Math.floor(grow*NF*.92);
+    const p=curve.getPointAt(Math.min(.999,grow+.012)),tg=curve.getTangentAt(Math.min(.999,grow+.012));
+    p.y=LY(p.x,p.z)+.03;LARVA.position.copy(p);LARVA.userData.z0=p.z;LARVA.rotation.y=Math.atan2(tg.x,tg.z);
+    const wob=Math.sin(clk*9)*.04;LARVA.rotation.y+=wob;return true;};
+}
 let initLang='ar';try{const q=new URLSearchParams(location.search).get('lang')||(/(^|[#&])lang=(en|ur)/.test(location.hash)?RegExp.$2:'');initLang=q||localStorage.getItem('weqaa-tuta-lang')||'ar';}catch(e){}
 setTab('moth',true);if(initLang!=='ar')setLang(initLang);
 if(/expo/.test(location.hash)){setExpo(true);startAttract();}
