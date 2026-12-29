@@ -424,6 +424,34 @@ html.expo .as-q h3{font-size:22px}html.expo .as-opt{font-size:18px;padding:15px 
 <style>html.lang-ur{--f-disp:"Noto Naskh Arabic","IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;--f-body:"Noto Naskh Arabic","IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif}html.lang-ur body,html.lang-ur .as{line-height:1.85}
 </style>
 <style>
+.fx-focus{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .5s ease;background:radial-gradient(circle at var(--fx,50%) var(--fy,50%),rgba(6,20,14,0) 0,rgba(6,20,14,0) 70px,rgba(6,20,14,.46) 300px)}
+.fx-focus.on{opacity:1}
+@keyframes fxLab{from{opacity:0}to{opacity:1}}
+.pin.on::after{animation:fxLab .4s .3s both}
+.chap-h{flex-wrap:wrap}
+.fx-prog{display:flex;align-items:center;gap:8px;flex-basis:100%;margin-top:8px;font:500 13px/1.3 var(--f-body);color:#4d5761}
+.fx-prog svg{width:30px;height:30px;flex:none}.fx-prog circle{transition:stroke-dashoffset .8s ease}.fx-prog b{color:#0f6b43}.fx-prog em{font-style:normal;display:inline}
+.fx-badge-btn{margin-inline-start:auto;border:1px solid #c9a227;background:#fff8e1;color:#7a5c00;border-radius:999px;padding:5px 12px;font:600 13px/1 var(--f-body);cursor:pointer}
+.fx-sum{margin:22px 0 4px;padding:14px 16px;border-radius:14px;background:#eef6f1;border:1px solid #cfe3d7;animation:fxUp .5s .1s both}
+.fx-sum h3{margin:0 0 8px;font:700 15px/1.3 var(--f-disp);color:#0f3d2a}
+.fx-sum ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.fx-sum li{display:flex;gap:8px;align-items:flex-start;font:500 14px/1.55 var(--f-body);color:#1f2a24}
+.fx-sum li svg{width:18px;height:18px;flex:none;margin-top:2px;color:#fff;background:#1b8354;border-radius:50%;padding:2px}
+@keyframes fxUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fx-badge{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(8,24,17,.55);opacity:0;transition:opacity .3s;padding:18px}
+.fx-badge.on{opacity:1}
+.fx-badge-card{background:#fff;border-radius:22px;padding:26px 24px 20px;max-width:360px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.3);transform:scale(.92);transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+.fx-badge.on .fx-badge-card{transform:none}
+.fx-badge-card svg{width:110px;height:128px;display:block;margin:0 auto 6px;animation:fxMedal 1s .15s both}
+@keyframes fxMedal{0%{transform:rotate(-14deg) scale(.6);opacity:0}60%{transform:rotate(6deg) scale(1.05);opacity:1}100%{transform:none}}
+.fx-badge-card h3{margin:4px 0 6px;font:700 20px/1.35 var(--f-disp);color:#0f3d2a}
+.fx-badge-card p{margin:0 0 6px;color:#4d5761;font:500 14px/1.55 var(--f-body)}.fx-badge-card small{color:#7a858c}
+.fx-badge-act{display:flex;gap:10px;justify-content:center;margin-top:16px}
+.fx-badge-x{border:1px solid #d0d7de;background:#fff;border-radius:999px;padding:10px 18px;font:600 14px/1 var(--f-body);cursor:pointer}
+#boot .fx-bug path,#boot .fx-bug ellipse,#boot .fx-bug line{stroke-dasharray:var(--l,200);stroke-dashoffset:var(--l,200);animation:fxDraw 1.6s ease-in-out infinite alternate}
+@keyframes fxDraw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.fx-focus{transition:none}.pin.on::after,.fx-sum{animation:none}#boot .fx-bug *{animation:none;stroke-dashoffset:0}}
+
 .fx-veil{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .2s ease;background:radial-gradient(120% 100% at 50% 45%,#f7faf5 0%,#e9f0e6 100%)}
 .fx-cap{position:absolute;inset-inline-start:50%;bottom:22%;transform:translate(50%,8px);z-index:4;pointer-events:none;opacity:0;transition:opacity .5s,transform .5s;
   font:600 clamp(18px,2.6vw,30px)/1.3 var(--f-disp);color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.5);white-space:nowrap}
@@ -437,7 +465,7 @@ html.expo .as-q h3{font-size:22px}html.expo .as-opt{font-size:18px;padding:15px 
 <body>
 <div id="boot" dir="rtl" role="status" aria-live="polite" style="position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:linear-gradient(180deg,#f3f7f4,#e6efe9);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;color:#0f3d2a;transition:opacity .45s ease">
 <svg width="74" height="74" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#1b8354"/><path d="M32 50V27" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M32 27c-5-6-12-7-17-4M32 27c5-6 12-7 17-4M32 27c-3-8-9-11-14-11M32 27c3-8 9-11 14-11M32 27c0-7 0-11 0-13" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
-<div style="font-weight:700;font-size:20px">وقاء</div>
+<div style="font-weight:700;font-size:20px">وقاء</div><svg class="fx-bug" width="150" height="70" viewBox="0 0 150 70" fill="none" stroke="#1b8354" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path style="--l:150" d="M30 38c22-14 60-18 92-6"/><path style="--l:150" d="M30 38c24 10 62 10 92-6"/><path style="--l:120" d="M40 34c14-12 46-22 78-12"/><ellipse style="--l:70" cx="26" cy="38" rx="9" ry="7"/><path style="--l:60" d="M20 32c-6-10-10-16-14-26"/><path style="--l:60" d="M22 31c-2-10-2-18 2-27"/><path style="--l:30" d="M44 46l-6 12M62 48l-2 13M80 47l4 12"/></svg>
 <div style="width:180px;height:5px;border-radius:9px;background:#cfe3d7;overflow:hidden"><i style="display:block;width:40%;height:100%;border-radius:9px;background:#1b8354;animation:bootbar 1.1s ease-in-out infinite"></i></div>
 <div id="bootT" style="font-size:14px;color:#4d5761">جاري تجهيز الأطلس…</div>
 <style>@keyframes bootbar{0%{transform:translateX(160%)}100%{transform:translateX(-260%)}}#boot.done{opacity:0;pointer-events:none}@media (prefers-reduced-motion:reduce){#boot i{animation:none;width:100%}}</style>
@@ -1464,7 +1492,7 @@ function updatePins(){const nt=performance.now();pinDt=Math.min(.1,(nt-pinT)/100
   else if(moving)pinStill=0;else if((pinStill+=pinDt)>=.35&&pinStill-pinDt<.35)pinLayout(vis,w,h);
   let html='';vis.forEach(v=>{const el=v.el;if(el._tox!==undefined&&!moving){const kx=el._tox-el._ox,ky=el._toy-el._oy;if(Math.abs(kx)+Math.abs(ky)<.6){el._ox=el._tox;el._oy=el._toy;}else{const k=Math.min(1,pinDt*7);el._ox+=kx*k;el._oy+=ky*k;}}
     const x=v.ax+el._ox,y=Math.min(h-24,Math.max(118,v.ay+el._oy));el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
-    const dx=x-v.ax,dy=y-v.ay,d=Math.hypot(dx,dy);if(d>R0+4){const ex=x-dx/d*R0,ey=y-dy/d*R0;html+=`<g${state.active===v.i?' class="on"':''}><line x1="${v.ax.toFixed(1)}" y1="${v.ay.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}"/><circle cx="${v.ax.toFixed(1)}" cy="${v.ay.toFixed(1)}" r="4.5"/></g>`;}});
+    el._ax=v.ax;el._ay=v.ay;const dx=x-v.ax,dy=y-v.ay,d=Math.hypot(dx,dy);if(d>R0+4){const lk=FX2.lk(v.i),ex=v.ax+(x-dx/d*R0-v.ax)*lk,ey=v.ay+(y-dy/d*R0-v.ay)*lk;html+=`<g${state.active===v.i?' class="on"':''}><line x1="${v.ax.toFixed(1)}" y1="${v.ay.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}"/><circle cx="${v.ax.toFixed(1)}" cy="${v.ay.toFixed(1)}" r="4.5"/></g>`;}});
   /* x-ray labels */
   const xl=xLabels();while(xlEls.length<xl.length){const d=document.createElement('div');d.className='xlab';d.style.setProperty('--c','#1b8354');XL.appendChild(d);xlEls.push(d);}
   xlEls.forEach((d,i)=>{const it=xl[i];if(!it){d.hidden=true;return;}pv.copy(it[1]()).project(cam);if(pv.z>1||Math.abs(pv.x)>1.05||Math.abs(pv.y)>1.05){d.hidden=true;return;}
@@ -1557,7 +1585,7 @@ expoBtn.addEventListener('click',()=>setExpo(!expo));
 let last=performance.now(),clock=0;
 function frame(now){if(!frame.booted){frame.booted=1;const bt=document.getElementById('boot');if(bt){bt.classList.add('done');setTimeout(()=>bt.remove(),600);}}const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;PK.WIND.uTime.value=clock;
   {const ah=state.active!==null&&curHS[state.active];if(ah&&ah.follow&&!orbit.goal)orbit.target.lerp(ah.p(),1-Math.exp(-dt*3));}
-  if(!FX.cineStep(dt)){orbit.update(dt);orbit.apply(cam);}const NGT=FX.stepNight(dt);const LIVE=FX.stepLarva(dt,clock);
+  if(!FX.cineStep(dt)){orbit.update(dt);orbit.apply(cam);}const NGT=FX.stepNight(dt);const LIVE=FX.stepLarva(dt,clock);FX2.step();FX2.stepLife();
   if(!RM){if(scene===spec){if(!LIVE)LARVA.userData.anim(clock);}
     else{flyers.forEach(f=>{if(!f.g.visible)return;const a=clock*f.sp+f.ph;const lightPull=state.tab==='control'?1:0;
         const c=lightPull?AP.water.clone().add(new V3(0,.12,0)):f.c;const r=lightPull?.25+f.r*.15:f.r;
@@ -1759,6 +1787,70 @@ const FX={cine:null,night:0,live:0};
     const p=curve.getPointAt(Math.min(.999,grow+.012)),tg=curve.getTangentAt(Math.min(.999,grow+.012));
     p.y=LY(p.x,p.z)+.03;LARVA.position.copy(p);LARVA.userData.z0=p.z;LARVA.rotation.y=Math.atan2(tg.x,tg.z);
     const wob=Math.sin(clk*9)*.04;LARVA.rotation.y+=wob;return true;};
+}
+/* ================= polish round 2: focus, drawn leader lines, living stage change, section recap, progress and badge ================= */
+const FX2={bornT:0,actT:0,act:null};
+{const T3=(a)=>state.lang==='en'?a[1]:state.lang==='ur'?(a[2]||a[1]):a[0];
+  const now=()=>performance.now(),ez=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);
+  /* 1. focus: the rest of the scene dims around the chosen part */
+  const foc=document.createElement('div');foc.className='fx-focus';stageEl.insertBefore(foc,canvas.nextSibling);
+  FX2.step=()=>{const i=state.active,p=i!==null&&pins[i];const on=!!(p&&!p.hidden&&p._ax!==undefined&&!(typeof FX!=='undefined'&&FX.cine));
+    foc.classList.toggle('on',on);if(on){foc.style.setProperty('--fx',p._ax.toFixed(0)+'px');foc.style.setProperty('--fy',p._ay.toFixed(0)+'px');}
+    if(state.active!==FX2.act){FX2.act=state.active;FX2.actT=now();}};
+  /* 2. leader lines draw out from the part, then the label fades in */
+  const _bp=buildPins;buildPins=function(){_bp.apply(this,arguments);FX2.bornT=now();};
+  FX2.lk=i=>{if(RM)return 1;const t=now();let k=ez((t-FX2.bornT-i*90)/520);if(i===state.active)k=Math.min(k,ez((t-FX2.actT)/380));return k;};
+  /* 3. stage change comes alive: the new stage grows in with a soft pulse */
+  const ring=(()=>{const c=cv(128),g=c.getContext('2d');g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=7;g.beginPath();g.arc(64,64,52,0,Math.PI*2);g.stroke();return ctex(c);})();
+  const pulse=new THREE.Sprite(new THREE.SpriteMaterial({map:ring,transparent:true,depthWrite:false,depthTest:false,opacity:0}));pulse.renderOrder=9;spec.add(pulse);
+  const OBJ={egg:EGGS,larva:LARVA,pupa:PUPA,adult:MOTH};let grow=null;
+  const _sl=setLife;setLife=function(k){const was=state.life;_sl.apply(this,arguments);if(RM||was===k)return;const o=OBJ[k];if(!o)return;
+    if(!o.userData.s0)o.userData.s0=o.scale.clone();const v=viewOf();grow={o,t:now()+520,at:(v.target||o.position).clone(),m:(v.dist||3)*.28};};
+  FX2.stepLife=()=>{if(!grow)return;const u=(now()-grow.t)/750,o=grow.o,s0=o.userData.s0;
+    if(u<0){o.scale.copy(s0).multiplyScalar(.55);pulse.material.opacity=0;return;}
+    if(u>=1){o.scale.copy(s0);pulse.material.opacity=0;grow=null;return;}
+    const b=1+2.2*Math.pow(u-1,3)+1.2*Math.pow(u-1,2);o.scale.copy(s0).multiplyScalar(.55+.45*b);
+    pulse.position.copy(grow.at);const sc=grow.m*(.25+u*.9);pulse.scale.set(sc,sc,1);pulse.material.opacity=.85*(1-u);};
+  /* 4. recap at the end of each section + 5. progress ring and completion badge */
+  const SUM={
+    moth:[['فراشة صغيرة طولها 5–7 ملم فقط.','A tiny moth, only 5–7 mm long.','صرف 5–7 ملی میٹر لمبا چھوٹا پتنگا۔'],['تنشط ليلاً وتختبئ بين الأوراق نهاراً.','Active at night, hiding among leaves by day.','رات کو سرگرم، دن میں پتوں میں چھپتا ہے۔'],['الضرر الحقيقي تسببه يرقتها لا الفراشة.','The real damage comes from its larva, not the moth.','اصل نقصان اس کا لاروا کرتا ہے، پتنگا نہیں۔']],
+    life:[['أربع مراحل: بيضة ← يرقة ← عذراء ← حشرة كاملة.','Four stages: egg → larva → pupa → adult.','چار مراحل: انڈا ← لاروا ← پیوپا ← بالغ۔'],['دورة كاملة في نحو 24 يوماً في الجو الحار.','A full cycle in about 24 days in hot weather.','گرم موسم میں تقریباً 24 دن میں پورا چکر۔'],['اليرقة تعيش داخل الورقة فلا تصلها المبيدات بسهولة.','The larva lives inside the leaf, out of easy reach of sprays.','لاروا پتے کے اندر رہتا ہے، اسپرے آسانی سے نہیں پہنچتا۔']],
+    signs:[['أنفاق شفافة في الورقة هي أول علامة.','See-through mines in the leaf are the first sign.','پتے میں شفاف سرنگیں پہلی علامت ہیں۔'],['بقع فيها مخلفات سوداء وثقوب في الثمار.','Blotches with black frass and holes in the fruit.','کالے فضلے والے دھبے اور پھلوں میں سوراخ۔'],['بدون تدخل قد تجف النباتات ويضيع المحصول.','Left alone, plants can dry out and the crop is lost.','بغیر کارروائی کے پودے سوکھ سکتے ہیں اور فصل ضائع ہو سکتی ہے۔']],
+    prevent:[['أبواب مزدوجة وشبك يمنع دخول الحشرة.','Double doors and insect net keep the moth out.','دوہرے دروازے اور جالی کیڑے کو باہر رکھتے ہیں۔'],['شتلات سليمة وبيت نظيف من بقايا المحصول.','Healthy seedlings and a house clear of crop residue.','صحت مند پنیری اور فصل کی باقیات سے صاف گھر۔'],['مصائد الرصد تنبهك مبكراً قبل انتشار الإصابة.','Monitoring traps warn you early, before it spreads.','نگرانی کے پھندے پھیلاؤ سے پہلے خبردار کرتے ہیں۔']],
+    control:[['المصائد الضوئية واللاصقة تقلل أعداد الفراشات.','Light and sticky traps cut moth numbers.','روشنی اور چپچپے پھندے پتنگوں کی تعداد کم کرتے ہیں۔'],['الأعداء الحيوية تساعد في السيطرة على الآفة.','Natural enemies help keep the pest down.','قدرتی دشمن کیڑے کو قابو میں رکھنے میں مدد دیتے ہیں۔'],['المبيدات المعتمدة فقط، مع تبديلها ولباس الوقاية.','Approved products only, rotated, with protective clothing.','صرف منظور شدہ دوائیں، بدل بدل کر اور حفاظتی لباس کے ساتھ۔']]};
+  const SECS=TABS.map(x=>x[0]).filter(x=>x!=='quiz');const BK='weqaa-tuta-badge',QK='weqaa-tuta-quizdone';
+  let quizDone=false,badgeShown=false;try{quizDone=!!localStorage.getItem(QK);badgeShown=!!localStorage.getItem(BK);}catch(e){}
+  const doneN=()=>SECS.filter(s=>state.seen.has(s)).length+(quizDone?1:0),TOT=SECS.length+1;
+  const CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ringSVG=(n,N)=>{const r=15,c=2*Math.PI*r,f=c*(1-n/N);return `<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="${r}" fill="none" stroke="#d6e7dd" stroke-width="4"/><circle cx="18" cy="18" r="${r}" fill="none" stroke="#1b8354" stroke-width="4" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${f.toFixed(1)}" transform="rotate(-90 18 18)"/></svg>`;};
+  const NAME=['أطلس حافرة الطماطم','Tomato leafminer atlas','ٹماٹر لیف مائنر اٹلس'];
+  const _rp=renderPanel;renderPanel=function(){_rp.apply(this,arguments);
+    if(state.tab==='quiz'&&state.qz&&state.qz.i>=QUIZ.length&&!quizDone){quizDone=true;try{localStorage.setItem(QK,'1');}catch(e){}}
+    const n=doneN(),hd=content.querySelector('.chap-h');
+    if(hd){const pr=document.createElement('div');pr.className='fx-prog';pr.innerHTML=ringSVG(n,TOT)+`<em>${T3(['أنجزت ','Done ','مکمل '])}<b>${n}</b> ${T3(['من','of','از'])} ${TOT}</em>`+(n>=TOT?`<button type="button" class="fx-badge-btn">${T3(['شارتك','Your badge','آپ کا بیج'])}</button>`:'');hd.appendChild(pr);}
+    const s=SUM[state.tab],nav=content.querySelector('.chap-nav');
+    if(s&&nav){const d=document.createElement('section');d.className='fx-sum';d.innerHTML=`<h3>${T3(['الخلاصة','Key takeaways','خلاصہ'])}</h3><ul>${s.map(x=>`<li>${CHK}<span>${T3(x)}</span></li>`).join('')}</ul>`;nav.parentNode.insertBefore(d,nav);}
+    if(n>=TOT&&!badgeShown){badgeShown=true;try{localStorage.setItem(BK,'1');}catch(e){}setTimeout(showBadge,700);}};
+  content.addEventListener('click',e=>{if(e.target.closest('.fx-badge-btn'))showBadge();});
+  const MEDAL=`<svg viewBox="0 0 120 140" aria-hidden="true"><path d="M38 6h16l14 38H52z" fill="#c9a227"/><path d="M82 6H66L52 44h16z" fill="#1b8354"/><circle cx="60" cy="86" r="44" fill="#1b8354"/><circle cx="60" cy="86" r="36" fill="none" stroke="#f3d77a" stroke-width="3"/><path d="M60 106V80" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M60 80c-5-6-12-7-17-4M60 80c5-6 12-7 17-4M60 80c-3-8-9-11-14-11M60 80c3-8 9-11 14-11M60 80V66" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+  function showBadge(){let m=document.querySelector('.fx-badge');if(m)m.remove();m=document.createElement('div');m.className='fx-badge';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+    const d=new Date(),ds=d.toLocaleDateString(state.lang==='en'?'en-GB':state.lang==='ur'?'ur-PK':'ar-SA',{year:'numeric',month:'long',day:'numeric'});
+    m.innerHTML=`<div class="fx-badge-card" dir="${state.lang==='en'?'ltr':'rtl'}">${MEDAL}<span class="eyebrow">${T3(['أحسنت!','Well done!','شاباش!'])}</span><h3>${T3(['أنهيت ','You completed the ','آپ نے مکمل کیا: '])}${T3(NAME)}</h3><p>${T3(['تصفحت كل الأقسام وأنهيت الاختبار.','You explored every section and finished the quiz.','آپ نے تمام حصے دیکھے اور کوئز مکمل کیا۔'])}</p><small>${ds}</small><div class="fx-badge-act"><button type="button" class="btn-main" data-bd="save">${T3(['احفظ الشارة','Save badge','بیج محفوظ کریں'])}</button><button type="button" class="fx-badge-x" data-bd="x">${T3(['إغلاق','Close','بند کریں'])}</button></div></div>`;
+    document.body.appendChild(m);requestAnimationFrame(()=>m.classList.add('on'));
+    m.addEventListener('click',e=>{const b=e.target.closest('[data-bd]');if(e.target===m||(b&&b.dataset.bd==='x')){m.classList.remove('on');setTimeout(()=>m.remove(),300);}
+      else if(b&&b.dataset.bd==='save')saveBadge(ds);});
+    const sb=m.querySelector('[data-bd="save"]');sb&&sb.focus();}
+  function saveBadge(ds){const W=1080,H=1080,c=cv(W,H),g=c.getContext('2d'),rtl=state.lang!=='en';
+    const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#f3f8f5');gr.addColorStop(1,'#dcebe2');g.fillStyle=gr;g.fillRect(0,0,W,H);
+    g.strokeStyle='#1b8354';g.lineWidth=10;g.strokeRect(40,40,W-80,H-80);
+    const img=new Image();img.onload=()=>{g.drawImage(img,W/2-150,150,300,350);g.textAlign='center';g.direction=rtl?'rtl':'ltr';g.fillStyle='#0f3d2a';
+      const ff="'IBM Plex Sans Arabic',system-ui,sans-serif";g.font='700 54px '+ff;g.fillText(T3(['أحسنت!','Well done!','شاباش!']),W/2,600);
+      g.font='700 62px '+ff;g.fillText(T3(NAME),W/2,700);g.font='500 38px '+ff;g.fillStyle='#4d5761';g.fillText(T3(['أنهيت كل الأقسام والاختبار','All sections and the quiz completed','تمام حصے اور کوئز مکمل']),W/2,780);
+      g.fillText(ds,W/2,850);g.fillStyle='#1b8354';g.font='700 44px '+ff;g.fillText(T3(['وقاء','Weqaa','وقاء']),W/2,960);
+      const a=document.createElement('a');a.download='weqaa-badge.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();};
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(MEDAL.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="300" height="350" '));}
+  FX2.badge=showBadge;
+  if(state.tab)renderPanel();
 }
 let initLang='ar';try{const q=new URLSearchParams(location.search).get('lang')||(/(^|[#&])lang=(en|ur)/.test(location.hash)?RegExp.$2:'');initLang=q||localStorage.getItem('weqaa-tuta-lang')||'ar';}catch(e){}
 setTab('moth',true);if(initLang!=='ar')setLang(initLang);

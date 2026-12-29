@@ -2,6 +2,34 @@
 <style>html.lang-ur{--f-disp:"Noto Naskh Arabic","IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;--f-body:"Noto Naskh Arabic","IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif}html.lang-ur body,html.lang-ur .as{line-height:1.85}
 </style>
 <style>
+.fx-focus{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .5s ease;background:radial-gradient(circle at var(--fx,50%) var(--fy,50%),rgba(6,20,14,0) 0,rgba(6,20,14,0) 70px,rgba(6,20,14,.46) 300px)}
+.fx-focus.on{opacity:1}
+@keyframes fxLab{from{opacity:0}to{opacity:1}}
+.pin.on::after{animation:fxLab .4s .3s both}
+.chap-h{flex-wrap:wrap}
+.fx-prog{display:flex;align-items:center;gap:8px;flex-basis:100%;margin-top:8px;font:500 13px/1.3 var(--f-body);color:#4d5761}
+.fx-prog svg{width:30px;height:30px;flex:none}.fx-prog circle{transition:stroke-dashoffset .8s ease}.fx-prog b{color:#0f6b43}.fx-prog em{font-style:normal;display:inline}
+.fx-badge-btn{margin-inline-start:auto;border:1px solid #c9a227;background:#fff8e1;color:#7a5c00;border-radius:999px;padding:5px 12px;font:600 13px/1 var(--f-body);cursor:pointer}
+.fx-sum{margin:22px 0 4px;padding:14px 16px;border-radius:14px;background:#eef6f1;border:1px solid #cfe3d7;animation:fxUp .5s .1s both}
+.fx-sum h3{margin:0 0 8px;font:700 15px/1.3 var(--f-disp);color:#0f3d2a}
+.fx-sum ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.fx-sum li{display:flex;gap:8px;align-items:flex-start;font:500 14px/1.55 var(--f-body);color:#1f2a24}
+.fx-sum li svg{width:18px;height:18px;flex:none;margin-top:2px;color:#fff;background:#1b8354;border-radius:50%;padding:2px}
+@keyframes fxUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.fx-badge{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(8,24,17,.55);opacity:0;transition:opacity .3s;padding:18px}
+.fx-badge.on{opacity:1}
+.fx-badge-card{background:#fff;border-radius:22px;padding:26px 24px 20px;max-width:360px;width:100%;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,.3);transform:scale(.92);transition:transform .35s cubic-bezier(.2,1.4,.4,1)}
+.fx-badge.on .fx-badge-card{transform:none}
+.fx-badge-card svg{width:110px;height:128px;display:block;margin:0 auto 6px;animation:fxMedal 1s .15s both}
+@keyframes fxMedal{0%{transform:rotate(-14deg) scale(.6);opacity:0}60%{transform:rotate(6deg) scale(1.05);opacity:1}100%{transform:none}}
+.fx-badge-card h3{margin:4px 0 6px;font:700 20px/1.35 var(--f-disp);color:#0f3d2a}
+.fx-badge-card p{margin:0 0 6px;color:#4d5761;font:500 14px/1.55 var(--f-body)}.fx-badge-card small{color:#7a858c}
+.fx-badge-act{display:flex;gap:10px;justify-content:center;margin-top:16px}
+.fx-badge-x{border:1px solid #d0d7de;background:#fff;border-radius:999px;padding:10px 18px;font:600 14px/1 var(--f-body);cursor:pointer}
+#boot .fx-bug path,#boot .fx-bug ellipse,#boot .fx-bug line{stroke-dasharray:var(--l,200);stroke-dashoffset:var(--l,200);animation:fxDraw 1.6s ease-in-out infinite alternate}
+@keyframes fxDraw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.fx-focus{transition:none}.pin.on::after,.fx-sum{animation:none}#boot .fx-bug *{animation:none;stroke-dashoffset:0}}
+
 .fx-veil{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .2s ease;background:radial-gradient(120% 100% at 50% 45%,#f7faf5 0%,#e9f0e6 100%)}
 .fx-cap{position:absolute;inset-inline-start:50%;bottom:22%;transform:translate(50%,8px);z-index:4;pointer-events:none;opacity:0;transition:opacity .5s,transform .5s;
   font:600 clamp(18px,2.6vw,30px)/1.3 var(--f-disp);color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.5);white-space:nowrap}
@@ -14,7 +42,7 @@
 </head><body>
 <div id="boot" dir="rtl" role="status" aria-live="polite" style="position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:linear-gradient(180deg,#f3f7f4,#e6efe9);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;color:#0f3d2a;transition:opacity .45s ease">
 <svg width="74" height="74" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#1b8354"/><path d="M32 50V27" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M32 27c-5-6-12-7-17-4M32 27c5-6 12-7 17-4M32 27c-3-8-9-11-14-11M32 27c3-8 9-11 14-11M32 27c0-7 0-11 0-13" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
-<div style="font-weight:700;font-size:20px">وقاء</div>
+<div style="font-weight:700;font-size:20px">وقاء</div><svg class="fx-bug" width="150" height="70" viewBox="0 0 150 70" fill="none" stroke="#1b8354" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path style="--l:170" d="M58 36c6-14 52-18 70-4c-14 16-62 16-70 4z"/><path style="--l:80" d="M58 36c-6-8-18-8-24 0c6 8 18 8 24 0z"/><path style="--l:40" d="M34 36H8"/><path style="--l:40" d="M24 36l-6-14l-8-4"/><path style="--l:30" d="M62 46l-8 14M84 48l-2 14M104 46l6 13"/><path style="--l:60" d="M72 26c18-6 36-6 54 4"/></svg>
 <div style="width:180px;height:5px;border-radius:9px;background:#cfe3d7;overflow:hidden"><i style="display:block;width:40%;height:100%;border-radius:9px;background:#1b8354;animation:bootbar 1.1s ease-in-out infinite"></i></div>
 <div id="bootT" style="font-size:14px;color:#4d5761">جاري تجهيز الأطلس…</div>
 <style>@keyframes bootbar{0%{transform:translateX(160%)}100%{transform:translateX(-260%)}}#boot.done{opacity:0;pointer-events:none}@media (prefers-reduced-motion:reduce){#boot i{animation:none;width:100%}}</style>
@@ -2118,7 +2146,7 @@ function frame(now){
   qmon(now-last);
   const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
   {const ah=state.active!==null&&curHS[state.active];if(ah&&ah.follow){if(orbit.goal)orbit.goal.target.copy(ah.p());else orbit.target.lerp(ah.p(),1-Math.exp(-dt*(ah.fly?6:3)));}}
-  if(!FX.cineStep()){orbit.update(dt);orbit.apply(cam);}FX.stepLure(dt,clock);FX.stepLarva(dt,clock);
+  if(!FX.cineStep()){orbit.update(dt);orbit.apply(cam);}FX.stepLure(dt,clock);FX.stepLarva(dt,clock);FX2.step();FX2.stepLife();
   {/* riding along with the flying weevil: clip fronds that come between the camera and the insect */
    const fo=state.tab==='spread'&&state.active!==null&&curHS[state.active]&&curHS[state.active].fly,nn=fo?Math.max(.05,orbit.dist-1.6):.05;
    if(Math.abs(cam.near-nn)>.01){cam.near=nn;cam.updateProjectionMatrix();}
@@ -2473,6 +2501,72 @@ const FX={cine:null,live:0,lure:0};
     tube.geometry.setDrawRange(0,Math.floor(s*TS)*RS*6);
     const p=curve.getPointAt(s),tg=curve.getTangentAt(s);lv.position.copy(p);lv.lookAt(p.clone().add(tg));lv.rotateZ(Math.sin(clk*7)*.25);};
 }
+/* ================= polish round 2: focus, drawn leader lines, living stage change, section recap, progress and badge ================= */
+const FX2={bornT:0,actT:0,act:null};
+{const T3=(a)=>state.lang==='en'?a[1]:state.lang==='ur'?(a[2]||a[1]):a[0];
+  const now=()=>performance.now(),ez=x=>x<=0?0:x>=1?1:1-Math.pow(1-x,3);
+  /* 1. focus: the rest of the scene dims around the chosen part */
+  const foc=document.createElement('div');foc.className='fx-focus';stageEl.insertBefore(foc,canvas.nextSibling);
+  FX2.step=()=>{const i=state.active,p=i!==null&&pins[i];const on=!!(p&&!p.hidden&&p._ax!==undefined&&!(typeof FX!=='undefined'&&FX.cine));
+    foc.classList.toggle('on',on);if(on){foc.style.setProperty('--fx',p._ax.toFixed(0)+'px');foc.style.setProperty('--fy',p._ay.toFixed(0)+'px');}
+    if(state.active!==FX2.act){FX2.act=state.active;FX2.actT=now();}};
+  /* 2. leader lines draw out from the part, then the label fades in */
+  const _bp=buildPins;buildPins=function(){_bp.apply(this,arguments);FX2.bornT=now();};
+  FX2.lk=i=>{if(RM)return 1;const t=now();let k=ez((t-FX2.bornT-i*90)/520);if(i===state.active)k=Math.min(k,ez((t-FX2.actT)/380));return k;};
+  /* 3. stage change comes alive: the new stage grows in with a soft pulse */
+  const ring=(()=>{const c=cv(128),g=c.getContext('2d');g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=7;g.beginPath();g.arc(64,64,52,0,Math.PI*2);g.stroke();return ctex(c);})();
+  const pulse=new THREE.Sprite(new THREE.SpriteMaterial({map:ring,transparent:true,depthWrite:false,depthTest:false,opacity:0}));pulse.renderOrder=9;spec.add(pulse);
+  const OBJ={egg:EG,larva:LV,pupa:PU.g,adult:W.g};let grow=null;
+  const _sl=setLife;setLife=function(k){const was=state.life;_sl.apply(this,arguments);if(RM||was===k)return;const o=OBJ[k];if(!o)return;
+    if(!o.userData.s0)o.userData.s0=o.scale.clone();const v=VIEWS['life_'+k]||{};grow={o,t:now()+520,at:v.tgt?new V3(...v.tgt):o.position.clone(),m:(v.dist||3)*.28};};
+  FX2.stepLife=()=>{if(!grow)return;const u=(now()-grow.t)/750,o=grow.o,s0=o.userData.s0;
+    if(u<0){o.scale.copy(s0).multiplyScalar(.55);pulse.material.opacity=0;return;}
+    if(u>=1){o.scale.copy(s0);pulse.material.opacity=0;grow=null;return;}
+    const b=1+2.2*Math.pow(u-1,3)+1.2*Math.pow(u-1,2);o.scale.copy(s0).multiplyScalar(.55+.45*b);
+    pulse.position.copy(grow.at);const sc=grow.m*(.25+u*.9);pulse.scale.set(sc,sc,1);pulse.material.opacity=.85*(1-u);};
+  /* 4. recap at the end of each section + 5. progress ring and completion badge */
+  const SUM={
+    weevil:[['خنفساء طولها 2–4 سم بلون بني محمر وخرطوم طويل.','A beetle 2–4 cm long, reddish brown, with a long snout.','2–4 سینٹی میٹر لمبا سرخی مائل بھورا بھونرا، لمبی سونڈ کے ساتھ۔'],['الذكر يُعرف بشعيرات على الخرطوم.','The male has a tuft of hairs on its snout.','نر کی سونڈ پر بالوں کا گچھا ہوتا ہے۔'],['من أخطر آفات النخيل في العالم.','One of the most dangerous palm pests in the world.','دنیا میں کھجور کے سب سے خطرناک کیڑوں میں سے ایک۔']],
+    life:[['أربع مراحل: بيضة ← يرقة ← عذراء ← حشرة كاملة.','Four stages: egg → larva → pupa → adult.','چار مراحل: انڈا ← لاروا ← پیوپا ← بالغ۔'],['كل المراحل تقريباً تعيش داخل جذع النخلة.','Nearly every stage lives inside the palm trunk.','تقریباً تمام مراحل کھجور کے تنے کے اندر گزرتی ہیں۔'],['اليرقة هي المرحلة المدمّرة لأنها تأكل أنسجة الجذع.','The larva does the damage by eating the trunk tissue.','لاروا تنے کے ریشے کھا کر نقصان کرتا ہے۔']],
+    spread:[['الحشرة تطير 1–1.5 كم من نخلة لنخلة.','The weevil flies 1–1.5 km from palm to palm.','سونڈی ایک کھجور سے دوسری تک 1–1.5 کلومیٹر اڑتی ہے۔'],['نقل الفسائل المصابة أسرع طريق لانتشارها.','Moving infested offshoots spreads it fastest.','متاثرہ پودوں کی منتقلی سب سے تیز پھیلاؤ کا ذریعہ ہے۔'],['الجروح في النخلة تجذب الحشرة لتضع بيضها.','Wounds on the palm attract it to lay eggs.','کھجور کے زخم اسے انڈے دینے کے لیے کھینچتے ہیں۔']],
+    signs:[['ثقوب في الجذع يخرج منها سائل لزج.','Holes in the trunk with sticky ooze.','تنے میں سوراخ جن سے چپچپا مادہ نکلتا ہے۔'],['نشارة متخمرة ورائحة كريهة عند مكان الإصابة.','Fermented frass and a foul smell at the spot.','متاثرہ جگہ پر خمیر شدہ برادہ اور بدبو۔'],['في الإصابة المتقدمة يذبل القلب وتتدلى السعف.','In advanced cases the heart wilts and fronds droop.','شدید حالت میں دل مرجھا جاتا ہے اور پتے لٹک جاتے ہیں۔']],
+    prevent:[['المصائد الفرمونية ترصد الحشرة وتقلل أعدادها.','Pheromone traps detect the weevil and cut its numbers.','فیرومون پھندے سونڈی کا پتا لگاتے اور تعداد کم کرتے ہیں۔'],['عالج الجروح ونظّف قواعد السعف بعد التقليم.','Treat wounds and clean frond bases after pruning.','کٹائی کے بعد زخموں کا علاج اور پتوں کی جڑیں صاف کریں۔'],['افحص النخيل دورياً كل 45 يوماً.','Inspect palms regularly, every 45 days.','ہر 45 دن بعد کھجوروں کا باقاعدہ معائنہ کریں۔']],
+    treat:[['الحقن في الجذع يوصل المبيد للأنفاق مباشرة.','Trunk injection takes the treatment straight to the tunnels.','تنے میں انجیکشن دوا کو سیدھا سرنگوں تک پہنچاتا ہے۔'],['تُسد ثقوب الإصابة بالطين بعد المعالجة.','Infestation holes are sealed with clay after treatment.','علاج کے بعد سوراخ مٹی سے بند کیے جاتے ہیں۔'],['النخلة المنهارة تُزال وتُتلف لحماية ما حولها.','A collapsed palm is removed and destroyed to protect the rest.','گری ہوئی کھجور کو ہٹا کر تلف کیا جاتا ہے تاکہ باقی محفوظ رہیں۔']],
+    palm:[['النخلة تنمو من قمة واحدة هي الجمّارة.','The palm grows from a single tip, the heart.','کھجور ایک ہی سرے یعنی دل سے بڑھتی ہے۔'],['داخل الجذع حزم وعائية تنقل الماء والغذاء.','Inside the trunk, vascular bundles carry water and food.','تنے کے اندر رگیں پانی اور غذا پہنچاتی ہیں۔'],['إذا وصلت اليرقات للجمّارة تموت النخلة.','If larvae reach the heart, the palm dies.','اگر لاروا دل تک پہنچ جائے تو کھجور مر جاتی ہے۔']]};
+
+  const SECS=TABS.map(x=>x[0]).filter(x=>x!=='quiz');const BK='weqaa-rpw-badge',QK='weqaa-rpw-quizdone';
+  let quizDone=false,badgeShown=false;try{quizDone=!!localStorage.getItem(QK);badgeShown=!!localStorage.getItem(BK);}catch(e){}
+  const doneN=()=>SECS.filter(s=>state.seen.has(s)).length+(quizDone?1:0),TOT=SECS.length+1;
+  const CHK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ringSVG=(n,N)=>{const r=15,c=2*Math.PI*r,f=c*(1-n/N);return `<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="${r}" fill="none" stroke="#d6e7dd" stroke-width="4"/><circle cx="18" cy="18" r="${r}" fill="none" stroke="#1b8354" stroke-width="4" stroke-linecap="round" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${f.toFixed(1)}" transform="rotate(-90 18 18)"/></svg>`;};
+  const NAME=['أطلس سوسة النخيل الحمراء','Red palm weevil atlas','سرخ کھجور سونڈی اٹلس'];
+  const _rp=renderPanel;renderPanel=function(){_rp.apply(this,arguments);
+    if(state.tab==='quiz'&&state.qz&&state.qz.i>=QUIZ.length&&!quizDone){quizDone=true;try{localStorage.setItem(QK,'1');}catch(e){}}
+    const n=doneN(),hd=content.querySelector('.chap-h');
+    if(hd){const pr=document.createElement('div');pr.className='fx-prog';pr.innerHTML=ringSVG(n,TOT)+`<em>${T3(['أنجزت ','Done ','مکمل '])}<b>${n}</b> ${T3(['من','of','از'])} ${TOT}</em>`+(n>=TOT?`<button type="button" class="fx-badge-btn">${T3(['شارتك','Your badge','آپ کا بیج'])}</button>`:'');hd.appendChild(pr);}
+    const s=SUM[state.tab],nav=content.querySelector('.chap-nav');
+    if(s&&nav){const d=document.createElement('section');d.className='fx-sum';d.innerHTML=`<h3>${T3(['الخلاصة','Key takeaways','خلاصہ'])}</h3><ul>${s.map(x=>`<li>${CHK}<span>${T3(x)}</span></li>`).join('')}</ul>`;nav.parentNode.insertBefore(d,nav);}
+    if(n>=TOT&&!badgeShown){badgeShown=true;try{localStorage.setItem(BK,'1');}catch(e){}setTimeout(showBadge,700);}};
+  content.addEventListener('click',e=>{if(e.target.closest('.fx-badge-btn'))showBadge();});
+  const MEDAL=`<svg viewBox="0 0 120 140" aria-hidden="true"><path d="M38 6h16l14 38H52z" fill="#c9a227"/><path d="M82 6H66L52 44h16z" fill="#1b8354"/><circle cx="60" cy="86" r="44" fill="#1b8354"/><circle cx="60" cy="86" r="36" fill="none" stroke="#f3d77a" stroke-width="3"/><path d="M60 106V80" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/><path d="M60 80c-5-6-12-7-17-4M60 80c5-6 12-7 17-4M60 80c-3-8-9-11-14-11M60 80c3-8 9-11 14-11M60 80V66" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`;
+  function showBadge(){let m=document.querySelector('.fx-badge');if(m)m.remove();m=document.createElement('div');m.className='fx-badge';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');
+    const d=new Date(),ds=d.toLocaleDateString(state.lang==='en'?'en-GB':state.lang==='ur'?'ur-PK':'ar-SA',{year:'numeric',month:'long',day:'numeric'});
+    m.innerHTML=`<div class="fx-badge-card" dir="${state.lang==='en'?'ltr':'rtl'}">${MEDAL}<span class="eyebrow">${T3(['أحسنت!','Well done!','شاباش!'])}</span><h3>${T3(['أنهيت ','You completed the ','آپ نے مکمل کیا: '])}${T3(NAME)}</h3><p>${T3(['تصفحت كل الأقسام وأنهيت الاختبار.','You explored every section and finished the quiz.','آپ نے تمام حصے دیکھے اور کوئز مکمل کیا۔'])}</p><small>${ds}</small><div class="fx-badge-act"><button type="button" class="btn-main" data-bd="save">${T3(['احفظ الشارة','Save badge','بیج محفوظ کریں'])}</button><button type="button" class="fx-badge-x" data-bd="x">${T3(['إغلاق','Close','بند کریں'])}</button></div></div>`;
+    document.body.appendChild(m);requestAnimationFrame(()=>m.classList.add('on'));
+    m.addEventListener('click',e=>{const b=e.target.closest('[data-bd]');if(e.target===m||(b&&b.dataset.bd==='x')){m.classList.remove('on');setTimeout(()=>m.remove(),300);}
+      else if(b&&b.dataset.bd==='save')saveBadge(ds);});
+    const sb=m.querySelector('[data-bd="save"]');sb&&sb.focus();}
+  function saveBadge(ds){const W=1080,H=1080,c=cv(W,H),g=c.getContext('2d'),rtl=state.lang!=='en';
+    const gr=g.createLinearGradient(0,0,0,H);gr.addColorStop(0,'#f3f8f5');gr.addColorStop(1,'#dcebe2');g.fillStyle=gr;g.fillRect(0,0,W,H);
+    g.strokeStyle='#1b8354';g.lineWidth=10;g.strokeRect(40,40,W-80,H-80);
+    const img=new Image();img.onload=()=>{g.drawImage(img,W/2-150,150,300,350);g.textAlign='center';g.direction=rtl?'rtl':'ltr';g.fillStyle='#0f3d2a';
+      const ff="'IBM Plex Sans Arabic',system-ui,sans-serif";g.font='700 54px '+ff;g.fillText(T3(['أحسنت!','Well done!','شاباش!']),W/2,600);
+      g.font='700 62px '+ff;g.fillText(T3(NAME),W/2,700);g.font='500 38px '+ff;g.fillStyle='#4d5761';g.fillText(T3(['أنهيت كل الأقسام والاختبار','All sections and the quiz completed','تمام حصے اور کوئز مکمل']),W/2,780);
+      g.fillText(ds,W/2,850);g.fillStyle='#1b8354';g.font='700 44px '+ff;g.fillText(T3(['وقاء','Weqaa','وقاء']),W/2,960);
+      const a=document.createElement('a');a.download='weqaa-badge.png';a.href=c.toDataURL('image/png');document.body.appendChild(a);a.click();a.remove();};
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(MEDAL.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="300" height="350" '));}
+  FX2.badge=showBadge;
+}
 let initLang='ar';try{const q=new URLSearchParams(location.search).get('lang')||(((location.hash.match(/(?:^|[#&])lang=(en|ur)/)||[])[1]||''));initLang=q||localStorage.getItem('weqaa-atlas-lang')||'ar';}catch(e){}
 
 /* ===== UX v2 runtime ===== */
@@ -2548,7 +2642,7 @@ function updatePins(){const nt=performance.now();pinDt=Math.min(.1,(nt-pinT)/100
   vis.forEach(v=>{const el=v.el;if(el._tox!==undefined&&!moving){const kx=el._tox-el._ox,ky=el._toy-el._oy;if(Math.abs(kx)+Math.abs(ky)<.6){el._ox=el._tox;el._oy=el._toy;}else{const k=Math.min(1,pinDt*7);el._ox+=kx*k;el._oy+=ky*k;}}
     const x=v.ax+el._ox,y=Math.min(h-24,Math.max(pinT0,v.ay+el._oy));
     el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
-    const dx=x-v.ax,dy=y-v.ay,d=Math.hypot(dx,dy);if(d>R0+4){const ex=x-dx/d*R0,ey=y-dy/d*R0,on=state.active===v.i?' class="on"':'';
+    el._ax=v.ax;el._ay=v.ay;const dx=x-v.ax,dy=y-v.ay,d=Math.hypot(dx,dy);if(d>R0+4){const lk=FX2.lk(v.i),ex=v.ax+(x-dx/d*R0-v.ax)*lk,ey=v.ay+(y-dy/d*R0-v.ay)*lk,on=state.active===v.i?' class="on"':'';
       html+=`<g${on}><line x1="${v.ax.toFixed(1)}" y1="${v.ay.toFixed(1)}" x2="${ex.toFixed(1)}" y2="${ey.toFixed(1)}"/><circle cx="${v.ax.toFixed(1)}" cy="${v.ay.toFixed(1)}" r="4.5"/></g>`;}});
   PL.innerHTML=html;const ho=state.active!==null&&state.active!==undefined;pinsEl2.classList.toggle('has-on',ho);PL.classList.toggle('has-on',ho);}
 const pinsEl2=document.getElementById('pins');
