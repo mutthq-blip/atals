@@ -1,6 +1,16 @@
 <!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
 <style>html.lang-ur{--f-disp:"Noto Naskh Arabic","IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif;--f-body:"Noto Naskh Arabic","IBM Plex Sans Arabic","Segoe UI",Tahoma,sans-serif}html.lang-ur body,html.lang-ur .as{line-height:1.85}
 </style>
+<style>
+.fx-veil{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .2s ease;background:radial-gradient(120% 100% at 50% 45%,#f7faf5 0%,#e9f0e6 100%)}
+.fx-cap{position:absolute;inset-inline-start:50%;bottom:22%;transform:translate(50%,8px);z-index:4;pointer-events:none;opacity:0;transition:opacity .5s,transform .5s;
+  font:600 clamp(18px,2.6vw,30px)/1.3 var(--f-disp);color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.5);white-space:nowrap}
+[dir="ltr"] .fx-cap,.app[dir="ltr"] .fx-cap{transform:translate(-50%,8px)}
+.fx-cap.on{opacity:1;transform:translate(50%,0)}.app[dir="ltr"] .fx-cap.on{transform:translate(-50%,0)}
+.fx-skip{display:none;position:absolute;inset-inline-start:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5;border:0;border-radius:999px;padding:9px 16px;background:rgba(17,25,39,.55);color:#fff;font:600 14px/1 var(--f-body);backdrop-filter:blur(6px);cursor:pointer}
+#stage.cine .fx-skip{display:block}
+#stage.cine .pins,#stage.cine .pinlines,#stage.cine .stage-tools,#stage.cine .top,#stage.cine #hint,#stage.cine .coach{opacity:0!important;pointer-events:none!important;transition:opacity .3s}
+</style>
 </head><body>
 <div id="boot" dir="rtl" role="status" aria-live="polite" style="position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:linear-gradient(180deg,#f3f7f4,#e6efe9);font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;color:#0f3d2a;transition:opacity .45s ease">
 <svg width="74" height="74" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="#1b8354"/><path d="M32 50V27" stroke="#fff" stroke-width="3" stroke-linecap="round"/><path d="M32 27c-5-6-12-7-17-4M32 27c5-6 12-7 17-4M32 27c-3-8-9-11-14-11M32 27c3-8 9-11 14-11M32 27c0-7 0-11 0-13" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
@@ -2108,7 +2118,7 @@ function frame(now){
   qmon(now-last);
   const dt=Math.min(.05,(now-last)/1000);last=now;clock+=dt;
   {const ah=state.active!==null&&curHS[state.active];if(ah&&ah.follow){if(orbit.goal)orbit.goal.target.copy(ah.p());else orbit.target.lerp(ah.p(),1-Math.exp(-dt*(ah.fly?6:3)));}}
-  orbit.update(dt);orbit.apply(cam);
+  if(!FX.cineStep()){orbit.update(dt);orbit.apply(cam);}FX.stepLure(dt,clock);FX.stepLarva(dt,clock);
   {/* riding along with the flying weevil: clip fronds that come between the camera and the insect */
    const fo=state.tab==='spread'&&state.active!==null&&curHS[state.active]&&curHS[state.active].fly,nn=fo?Math.max(.05,orbit.dist-1.6):.05;
    if(Math.abs(cam.near-nn)>.01){cam.near=nn;cam.updateProjectionMatrix();}
@@ -2395,6 +2405,74 @@ function setLang(l){if(l!=='en'&&l!=='ur')l='ar';if(l===state.lang)return;state.
   renderTabs();renderPanel();renderSeg();renderCallout();buildXL();urPass();try{document.dispatchEvent(new CustomEvent('atlas-lang',{detail:l}));}catch(e){}}
 window.__atlasSetLang=setLang;
 document.querySelectorAll('.langsw [data-lang]').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+/* ================= experience polish: scene transitions, opening shot, pheromone trap at work, live larva ================= */
+const FX={cine:null,live:0,lure:0};
+{const veil=document.createElement('div');veil.className='fx-veil';stageEl.insertBefore(veil,canvas.nextSibling);
+  FX.fade=(to,ms,done)=>{veil.style.transitionDuration=ms+'ms';veil.style.opacity=to;if(done)setTimeout(done,ms+20);};
+  const cap=document.createElement('div');cap.className='fx-cap';stageEl.appendChild(cap);
+  const skip=document.createElement('button');skip.type='button';skip.className='fx-skip';stageEl.appendChild(skip);
+  FX.cap=(txt)=>{if(!txt){cap.classList.remove('on');return;}cap.classList.remove('on');void cap.offsetWidth;cap.textContent=txt;cap.classList.add('on');};
+  const T3=(ar,en,ur)=>state.lang==='en'?en:state.lang==='ur'?ur:ar;
+  const inP=id=>['spread','signs','palm','treat','prevent'].includes(id);
+
+  /* 2. smooth hand-over between the close-up stage and the palm farm */
+  const _st=setTab;
+  setTab=function(id){
+    if(FX.cine&&FX.skipCine){_st(id);FX.skipCine();return;}
+    const from=scene,to=inP(id)?palmScene:spec;
+    if(from===to||RM||!frame.booted||!renderer){_st(id);return;}
+    orbit.to({dist:orbit.dist*(from===spec?.55:1.7)});
+    FX.fade(1,200,()=>{_st(id);const o=orbit,g=o.goal;
+      if(g){if(to===palmScene){o.yaw=g.yaw+.3;o.pitch=Math.max(.02,g.pitch-.05);o.dist=Math.max(3,g.dist*.35);o.target.copy(g.target);}
+            else{o.yaw=g.yaw-.35;o.pitch=Math.min(1.3,g.pitch+.4);o.dist=g.dist*2.3;o.target.copy(g.target);}}
+      FX.fade(0,520);});};
+
+  /* 1. opening shot: palm farm -> the infested palm -> its trunk -> the weevil */
+  const KP=[[30,30,56],[15,11,28],[7.1,5,13.1],[3.4,2.8,6.2],[1.6,1.7,3],[.85,1.35,1.6]].map(a=>new V3(...a));
+  const KL=[[0,2,0],[0,3.4,0],[0,3.2,0],[0,2.2,0],[0,1.4,0],[0,1.2,0]].map(a=>new V3(...a));
+  const CP=new THREE.CatmullRomCurve3(KP,false,'centripetal'),CL=new THREE.CatmullRomCurve3(KL,false,'centripetal');
+  const DUR=8.2,ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+  const CAPS=[[0,['مزرعة نخيل','A date palm farm','کھجور کا باغ']],[3.4,['نخلة مصابة','An infested palm','متاثرہ کھجور']],[6.2,['داخل الجذع تختبئ الإصابة','The damage hides inside the trunk','نقصان تنے کے اندر چھپا ہوتا ہے']]];
+  const end=()=>{if(!FX.cine)return;FX.cine=null;stageEl.classList.remove('cine');FX.cap('');
+    scene=inP(state.tab)?palmScene:spec;orbit=scene===palmScene?oPalm:oSpec;FX.fade(0,500);
+    if(scene===spec){const v=VIEWS[state.tab==='life'?'life_over':state.tab]||VIEWS.weevil;oSpec.yaw=v.yaw-.4;oSpec.pitch=Math.min(1.3,v.pitch+.5);oSpec.dist=v.dist*2.2;oSpec.to(v);}
+    setTimeout(()=>{if(stageEl.querySelector('.coach:not([hidden])'))return;FX.cap(T3('سوسة النخيل الحمراء','The red palm weevil','سرخ کھجور سونڈی'));setTimeout(()=>FX.cap(''),2600);},350);};
+  FX.skipCine=()=>{if(FX.cine&&!FX.cine.leaving){FX.cine.leaving=1;FX.fade(1,250,end);}};
+  FX.cineStep=()=>{const c=FX.cine;if(!c)return false;const now=performance.now();c.t+=Math.min(.12,(now-(c.last||now))/1000);c.last=now;
+    const k=Math.min(1,c.t/DUR),u=ease(k);cam.position.copy(CP.getPoint(u));cam.lookAt(CL.getPoint(u));
+    while(c.ci<CAPS.length&&c.t>=CAPS[c.ci][0]){FX.cap(T3(...CAPS[c.ci][1]));c.ci++;}
+    if(k>=1&&!c.leaving){c.leaving=1;FX.fade(1,380,end);}return true;};
+  FX.playOpening=()=>{if(RM||!renderer||expo||FX.cine)return;try{if(sessionStorage.getItem('rpw-open'))return;sessionStorage.setItem('rpw-open','1');}catch(e){}
+    if(cam.near>.06){cam.near=.05;cam.updateProjectionMatrix();}
+    FX.cine={t:0,ci:0};scene=palmScene;stageEl.classList.add('cine');skip.textContent=T3('تخطَّ','Skip','چھوڑیں')+' ›';FX.fade(0,600);};
+  skip.addEventListener('click',()=>FX.skipCine());
+  canvas.addEventListener('pointerdown',()=>{if(FX.cine&&FX.cine.t>.6)FX.skipCine();},true);
+
+  /* 3. the pheromone trap at work: a drifting scent plume and weevils flying in to the bucket */
+  const puff=(()=>{const c=cv(128),g=c.getContext('2d'),gr=g.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,236,190,.9)');gr.addColorStop(.5,'rgba(250,225,170,.35)');gr.addColorStop(1,'rgba(250,225,170,0)');g.fillStyle=gr;g.fillRect(0,0,128,128);return ctex(c);})();
+  const lureG=new THREE.Group();prevG.add(lureG);const wind=new V3(-1,0,.35).normalize(),src=TP.trap.clone().add(new V3(0,.05,0));
+  const NP=26,plume=[];for(let i=0;i<NP;i++){const s=new THREE.Sprite(new THREE.SpriteMaterial({map:puff,transparent:true,depthWrite:false,opacity:0}));lureG.add(s);plume.push({s,off:i/NP,j:(i*0.618)%1});}
+  const comers=[];for(let i=0;i<3;i++){const a=-.6+i*.9,start=src.clone().addScaledVector(wind,9+i*2).add(new V3(Math.sin(a)*3,2.5+i*.8,Math.cos(a)*3));
+    const mid=src.clone().addScaledVector(wind,3+i).add(new V3(0,1.6,0)),endp=src.clone().add(new V3(0,.05,0));
+    const g=makeFlyer();g.scale.multiplyScalar(.9);lureG.add(g);comers.push({g,curve:new THREE.QuadraticBezierCurve3(start,mid,endp),off:i/3});}
+  FX.stepLure=(dt,clk)=>{if(!prevG.visible||FX.cine||RM){return;}
+    plume.forEach(p=>{const u=(clk*.07+p.off)%1,d=u*7;p.s.position.copy(src).addScaledVector(wind,d).add(new V3(Math.sin(p.j*20+clk*.6)*(.2+u*1.4),.15+u*1.1+Math.sin(p.j*9)*.3,Math.cos(p.j*13+clk*.5)*(.2+u*1.2)));
+      p.s.scale.setScalar(.5+u*2.6);p.s.material.opacity=.7*Math.sin(Math.PI*Math.min(1,u*1.3))*(1-u*.4);});
+    comers.forEach(c=>{const raw=(clk*.085+c.off)%1,q=Math.min(1,raw/.85),u=q*q*(3-2*q),p=c.curve.getPoint(u),tg=c.curve.getTangent(Math.min(.999,u));
+      c.g.visible=raw<.86;c.g.position.copy(p).add(new V3(Math.sin(clk*3+c.off*9)*.15*(1-u),Math.sin(clk*4.3+c.off*7)*.1*(1-u),0));c.g.lookAt(c.g.position.clone().add(tg));});};
+
+  /* 5. inside view: a larva bores a fresh tunnel through the trunk tissue and the tunnel grows behind it */
+  const ang=.95,PTS=[[0,1.05,.92],[.18,1.3,.7],[.02,1.6,.55],[.22,1.9,.48],[.06,2.2,.52],[.26,2.45,.42]].map(([da,y,f])=>{const a=ang+da,r=P.R(y)*f;return new V3(Math.sin(a)*r,y,Math.cos(a)*r);});
+  const curve=new THREE.CatmullRomCurve3(PTS,false,'centripetal'),TS=90,RS=10;
+  const tube=new THREE.Mesh(new THREE.TubeGeometry(curve,TS,.1,RS,false),std('#c08a4a',{roughness:.8,emissive:col('#7a4a18'),emissiveIntensity:.9,transparent:true,opacity:.95,depthWrite:false}));tube.visible=false;tube.renderOrder=5;P.g.add(tube);
+  const lv=miniLarva(3.2);lv.renderOrder=6;lv.visible=false;P.g.add(lv);const CYC=10;
+  FX.stepLarva=(dt,clk)=>{const on=scene===palmScene&&state.xray&&(state.tab==='signs'||state.tab==='palm')&&!FX.cine;
+    if(!on){if(FX.live){FX.live=0;tube.visible=lv.visible=false;}return;}
+    if(!FX.live){FX.live=1;FX.t0=clk;tube.visible=lv.visible=true;}
+    const s=Math.max(.01,Math.min(.985,((clk-FX.t0)%CYC)/(CYC-1.4)));
+    tube.geometry.setDrawRange(0,Math.floor(s*TS)*RS*6);
+    const p=curve.getPointAt(s),tg=curve.getTangentAt(s);lv.position.copy(p);lv.lookAt(p.clone().add(tg));lv.rotateZ(Math.sin(clk*7)*.25);};
+}
 let initLang='ar';try{const q=new URLSearchParams(location.search).get('lang')||(((location.hash.match(/(?:^|[#&])lang=(en|ur)/)||[])[1]||''));initLang=q||localStorage.getItem('weqaa-atlas-lang')||'ar';}catch(e){}
 
 /* ===== UX v2 runtime ===== */
@@ -2607,7 +2685,7 @@ function asT(ar,en){return EN()?en:ar;}
 function asOpen(){if(!AS.el){AS.el=document.createElement('div');AS.el.className='as';AS.el.setAttribute('role','dialog');AS.el.setAttribute('aria-modal','true');document.body.appendChild(AS.el);
   AS.el.addEventListener('click',asClick);}
   AS.el.hidden=false;document.documentElement.style.overflow='hidden';try{voStop();}catch(e){}asRender();}
-function asClose(){AS.phase=null;if(AS.el)AS.el.hidden=true;document.documentElement.style.overflow='';}
+function asClose(){const was=AS.phase;AS.phase=null;if(AS.el)AS.el.hidden=true;document.documentElement.style.overflow='';if(was&&was!=='result'&&was!=='post'&&typeof FX!=='undefined'&&FX.playOpening)FX.playOpening();}
 function asLogo(){const o=document.querySelector('.org img');return o?`<div class="as-brand"><img src="${o.src}" alt=""><b>${asT('وقاء','Weqaa')}</b></div>`:'';}
 function asLangSw(){return `<div class="as-lang" role="group" aria-label="Language"><button type="button" data-as-lang="ar" aria-pressed="${state.lang==='ar'}" lang="ar">العربية</button><button type="button" data-as-lang="en" aria-pressed="${state.lang==='en'}" lang="en">English</button><button type="button" data-as-lang="ur" aria-pressed="${state.lang==='ur'}" lang="ur">اردو</button></div>`;}
 function asRender(){const el=AS.el,en=EN(),N=AS_ITEMS.length;el.setAttribute('dir',state.lang==='en'?'ltr':'rtl');el.setAttribute('lang',state.lang);let h='';

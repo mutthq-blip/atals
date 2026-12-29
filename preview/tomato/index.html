@@ -1715,7 +1715,7 @@ const FX={cine:null,night:0,live:0};
   const end=()=>{if(!FX.cine)return;FX.cine=null;stageEl.classList.remove('cine');FX.cap('');
     scene=inField(state.tab)?field:spec;orbit=scene===field?oField:oSpec;FX.fade(0,500);
     if(scene===spec){oSpec.yaw=.1;oSpec.pitch=1.05;oSpec.dist=9;oSpec.target.set(0,0,0);oSpec.to(viewOf());}
-    setTimeout(()=>{FX.cap(T3('حافرة الطماطم','The tomato leafminer','ٹماٹر لیف مائنر'));setTimeout(()=>FX.cap(''),2600);},350);};
+    setTimeout(()=>{if(stageEl.querySelector('.coach:not([hidden])'))return;FX.cap(T3('حافرة الطماطم','The tomato leafminer','ٹماٹر لیف مائنر'));setTimeout(()=>FX.cap(''),2600);},350);};
   const toLeaf=()=>{if(!FX.cine||FX.cine.leaving)return;FX.cine.leaving=1;FX.fade(1,380,end);};
   FX.cineStep=dt=>{const c=FX.cine;if(!c)return false;const now=performance.now();c.t+=Math.min(.12,(now-(c.last||now))/1000);c.last=now;const k=Math.min(1,c.t/DUR),u=ease(k);
     cam.position.copy(CP.getPoint(u));cam.lookAt(CL.getPoint(u));
